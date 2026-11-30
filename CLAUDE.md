@@ -1,0 +1,62 @@
+# CLAUDE.md：大樹總會 The Games of the Tree
+
+給在這個 repo 工作的 Claude（以及人）看的共同規則。開始改之前請先讀完。
+
+## 專案是什麼
+
+- 瀏覽器放置遊戲「大樹總會」：種一棵 3D 大樹，周圍的小遊戲（疊疊樂、地心挖礦、樹靈、樹靈冒險）產出的資源都回頭幫大樹長大。
+- 製作人：Howard（GitHub `chouhug`，Google 帳號 chouhug@gmail.com）。
+- 正式版：https://chouhug.github.io/The-Games-of-the-Tree/ （GitHub Pages，從 `main` 自動發布）。
+- 介面全部用**繁體中文**，跟製作人溝通也用繁體中文。
+
+## 協作流程（很重要）
+
+- **不要直接推 `main`。** 每次改動都開新分支（例如 `feat/島民對話`、`fix/手機按鈕`），改完發 Pull Request，由 Howard 合併。
+- 動手前一定先 `git pull`，因為有兩個人（兩個 Claude）同時在改。
+- 整個遊戲只有一個 `index.html`，衝突很常見：一次 PR 只做一件事，改動範圍盡量小，不要順手重排或重新格式化不相關的程式碼。
+- GitHub 上的 `main` 是唯一的正式版本。claude.ai 上的 artifact 只是 Howard 那邊的預覽，不要以它為準。
+- Commit 訊息用繁體中文，一句話寫清楚改了什麼。
+
+## 設計原則（製作人定下的）
+
+- **美術**：扁平幾何、低多邊形（flat geometric / low-poly）風格。原創 IP，不要幼稚、不要像典型 AI 生成圖，不用外部圖片素材，全部用程式畫。
+- **循環**：每個小遊戲的產出要是另一個遊戲需要的東西，加新玩法時要說清楚它接在循環的哪裡。
+- **前期不能難**：新玩家前幾分鐘要能輕鬆賺到東西、看到大樹長大。調整數值時，前期的節奏維持不變。
+- **數值不能爆**：任何貨幣都不能指數級失控（以前星塵、轉生倍率都出過問題）。加新的倍率之前，先模擬到後期看會不會爆。
+- **手機版不能捲動**：所有畫面都要在一個螢幕內完成，不能讓頁面捲動。按鈕不能擋住大樹。
+- **遊戲時間**：現實 30 秒 = 遊戲 1 小時（`gameHourF()`、`hourNow()`），天色和島民作息都跟它走。
+
+## 程式架構速覽
+
+單一檔案 `index.html`：CSS、HTML、一個大的 `<script>`。沒有建置流程，也沒有相依套件（Firebase 是執行時從 gstatic 動態載入）。
+
+- **存檔**：全域狀態 `S`，存在 localStorage `stackcash3`；`fresh()` 定義預設值、`load(o)` 讀進來、`save()` 存檔。**新增欄位一定要在 `fresh()` 給預設值**，舊存檔才不會壞。存檔碼是 base64 的 JSON。
+- **大樹**：`S.tree.lv`，`STAGES` 是各階段名稱（最高 Lv 80 宇宙之樹）。樹的外觀由 `leafCols`、`trunkCol`、`treeExtras`、`treeGlow` 負責。
+- **升級樹**：`TL` 天賦表，`TA(k)` 是加總加成、`TM(k)` 是乘算加成。
+- **3D 繪圖**：自製的投影 `P / C / PJ`。模型用 `mkMesh`、`boxMesh`、`prismMesh`、`coneMesh`、`icoMesh` 做，再用 `emitMesh(items, mesh, ox, oy, oz)` 帶位移畫出來；平面用 `emitQuad`，貼地面的東西用 `polyW`。
+  - **WebGL**（`GLON`）有分好幾個 pass，**Canvas 2D** 是備用方案（沒有顯示卡時自動切換），兩種都要能正常顯示。
+  - 2D 的 overlay 線條（`hx.stroke`）在 WebGL 模式會蓋在所有東西上面，所以貼地的東西要用 `polyW` 或 mesh，不要直接畫線。
+  - 會重複用到的模型要快取（例如 `ISLEM`、`BRIM`、`TMESH`），不要每一幀重建大型模型。
+- **小遊戲**：挖礦的區域叫 `ZONES`，冒險的區域叫 `AZ`（兩個名字分開，不要再撞名）。冒險相關狀態在 `S.adv`。
+- **浮島與小鎮**：`islePos`、`isleMesh`、`isleLife`、`bridgeMesh` 負責浮島；`THOUSE`、`townItems`、`emitPerson` 負責主島小屋和島民。
+- **雲端存檔**：Firebase Google 登入，Firestore `saves/{uid}`，只在 `chouhug.github.io` 上啟用（`CLOUD_OK`）。
+- **管理員工具**：🛠 側邊抽屜（`admUI`、`ADMF`），只給 chouhug@gmail.com，本機打開檔案時也會出現。可以跳天色、開無敵、加速，測試很方便。
+
+## 測試
+
+改完至少做到：
+
+1. 在瀏覽器直接打開 `index.html`，開 DevTools console 確認沒有錯誤。
+2. 手機尺寸（360×740、390×844）和桌機（1280×720 以上）都看一次：沒有捲動、文字沒有超出框、按鈕沒有擋住大樹。
+3. 動到 3D 的話，WebGL 和 Canvas 2D 兩種模式都要看。用 headless Chrome 測時，可以把偵測軟體 GL 的那行暫時拿掉來強制開 WebGL。
+4. 動到數值的話，跑一遍從新存檔玩到後期的模擬，確認沒有 NaN、沒有爆掉。
+5. 檢查語法：`npx eslint`（或至少用瀏覽器打開確認沒有 SyntaxError）。
+
+如果能用 Playwright，建議寫腳本自動點過每個畫面並截圖，蒐集 `pageerror`。
+
+## 不要做的事
+
+- 不要拆成多檔案或加建置工具（webpack、npm 套件等），除非 Howard 同意。
+- 不要改存檔 key `stackcash3`，也不要刪掉 `S` 裡已有的欄位（會讓玩家進度消失）。
+- 不要把 Firebase 設定或管理員 email 換掉。
+- 不要在 commit 裡放任何金鑰、密碼。Firebase 的前端設定本來就是公開的，這個可以留。
