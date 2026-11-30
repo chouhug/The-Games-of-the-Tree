@@ -179,7 +179,7 @@ h1{font:900 clamp(26px,4vw,36px)/1.05 "Noto Sans TC",sans-serif;margin:0 0 4px;t
 .htop{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
 .htop>*{pointer-events:auto}
 .tcard{background:rgba(255,255,255,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#1f3a16;border-radius:18px;padding:10px 14px 12px;width:min(330px,62%);display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
-.brand{font-weight:900;font-size:13px;color:#2f9e5a;letter-spacing:.02em}
+.brand{font-weight:900;font-size:13px;color:#2f9e5a;letter-spacing:.02em}.brand{display:flex;align-items:center;gap:6px;white-space:nowrap;min-width:0}.mnb{white-space:nowrap;flex:none}@media(max-width:600px){.bname{display:none}}.hclk{padding:1px 7px;border-radius:9px;background:#eaf5e4;color:#3f7a2c;font:800 12px 'Baloo 2',sans-serif;white-space:nowrap}
 .tn{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .tn b{font:900 22px/1.1 "Noto Sans TC",sans-serif;display:block;color:#1f3a16}.tn span{font:800 15px "Baloo 2",sans-serif;color:#3f7a2c}
 .tb{text-align:right}.tb small{display:block;font-size:12px;color:#3f7a2c}.tb strong{font:800 24px/1 "Baloo 2",sans-serif;color:#2e7d32}
@@ -622,7 +622,7 @@ textarea{width:100%;font:13px/1.4 ui-monospace,monospace;border-radius:12px;bord
   <div class="hubstage" id="hstage" aria-label="大樹 3D 畫面，拖曳可以旋轉"><canvas id="hcv"></canvas>
     <div class="htop" id="htop">
       <div class="tcard">
-        <div class="brow"><small class="brand">大樹總會</small><button id="mnbtn" class="mnb" aria-label="選單：成就和設定"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>選單<i id="mnn"></i></button></div>
+        <div class="brow"><small class="brand"><span class="bname">大樹總會</span><span id="hclock" class="hclk"></span></small><button id="mnbtn" class="mnb" aria-label="選單：成就和設定"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>選單<i id="mnn"></i></button></div>
         <div class="tn"><div><b id="tname">種子</b><span id="tlv">Lv 0</span></div><div class="tb"><small>全遊戲收益</small><strong id="tbonus">x1.0</strong></div></div>
         <div class="bar tbar"><i id="tpb"></i><span id="tpct">0%</span></div>
         <small id="tinfo"></small>
@@ -1823,7 +1823,7 @@ const RGBC={};function rgbOf(h){return RGBC[h]||(RGBC[h]=h[0]==='#'?[parseInt(h.
 // b：亮度（1＝原色），fz：鏡頭距離（越遠越融進天色）
 const fogOf=fz=>Math.max(0,Math.min(.18,(fz-(VIEW?12:cam3.dist*1.05))/70));
 function lit(h,b=1,fz=0,fo){const c=rgbOf(h),f=fo!=null?fo:fogOf(fz);const o=c.map((v,i)=>{let x=v*b*TINT[i];if(b>1)x+=(255-x)*(b-1)*.25;return Math.round(Math.min(255,x*(1-f)+FOGC[i]*f))});return'rgb('+o+')'}
-function lightSetup(){const h=typeof ADMF!=='undefined'&&ADMF.hour>=0&&isAdmin()?ADMF.hour:new Date().getHours();NIGHT=h<6||h>=19;const eve=h>=17&&h<19;
+function lightSetup(){const h=hourNow();NIGHT=h<6||h>=19;const eve=h>=17&&h<19;
   const nt=NIGHT?[.74,.8,1]:eve?[1.06,.93,.84]:[1,1,1];if(nt.join()!==TINT.join()){TINT=nt;LV++}EVE=eve;FOGC=NIGHT?[38,52,108]:eve?[255,212,178]:[205,232,250];
   const a=C(0,3,0),b=C(LD[0]*3,3+LD[1]*3,LD[2]*3);if(a[2]>NEAR&&b[2]>NEAR){const A=PJ(a),B=PJ(b);const dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy);if(l>.5)LS=[dx/l,dy/l]}}
 // 地上的接觸陰影：往背光的方向偏一點
@@ -1914,7 +1914,7 @@ const ISLES=Array.from({length:6},(_,k)=>{const a=k/6*Math.PI*2+hr(k+2200)*.6,r=
   return{m,trees,x,y,z,R}});
 let HOR=0;
 function skyCols(){return NIGHT?['#060b26','#24336f','#1a2556','#0b1230']:EVE?['#3f5fae','#ffb487','#f6b7a0','#8a6fa8']:['#3f97ea','#d4ecff','#a9d3f6','#5d9fe0']}
-function sky(){const h=new Date().getHours();NIGHT=h<6||h>=19;EVE=h>=17&&h<19;const[zen,hor,sea,deep]=skyCols();
+function sky(){const h=hourNow();NIGHT=h<6||h>=19;EVE=h>=17&&h<19;const[zen,hor,sea,deep]=skyCols();
   const hy=HH*CYK-FOC*Math.tan(cam3.pitch);HOR=hy;
   hx.fillStyle=zen;hx.fillRect(0,0,HW,HH);
   if(hy>0){const g=hx.createLinearGradient(0,hy-FOC*1.1,0,hy);g.addColorStop(0,zen);g.addColorStop(1,hor);hx.fillStyle=g;hx.fillRect(0,0,HW,Math.min(HH,hy))}
@@ -2234,27 +2234,55 @@ function bridgeMesh(i){if(BRIM[i])return BRIM[i];const a=ISLOT[i%ISLOT.length],c
   for(const sd of[-1,1]){rope(sd,.55);for(const t of[0,1]){const r=t?r1:r0,y=t?y1:y0,b=[c*r+px*sd*.5,y-.08,s2*r+pz*sd*.5];out.push(prismMesh(b,[b[0],y+.68,b[2]],.06,.05,5,()=>['#6a4a2a',1]))}}
   return BRIM[i]=out}
 // 島民：依照現實時間做不同的事
-function hourNow(){return typeof ADMF!=='undefined'&&ADMF.hour>=0&&isAdmin()?ADMF.hour:new Date().getHours()}
+// 遊戲裡的時間：現實 30 秒 = 1 小時，一天 12 分鐘
+const GHOUR=30000;function gameHourF(){return typeof ADMF!=='undefined'&&ADMF.hour>=0&&isAdmin()?ADMF.hour+.5:(Date.now()/GHOUR+8)%24}
+function hourNow(){return Math.floor(gameHourF())}
+function clockTxt(){const f=gameHourF(),h=Math.floor(f),m=Math.floor((f-h)*6)*10;return(h<6||h>=19?'🌙 ':h>=17?'🌇 ':'☀️ ')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
 const ACT=[[6,'sleep','在小木屋裡睡覺 💤'],[9,'walk','在島上晨間散步'],[12,'work','劈柴、搬柴火'],[14,'lunch','坐在野餐桌吃午餐'],[17,'fish','釣魚、照顧菜園'],[22,'fire','圍著營火聊天'],[24,'sleep','在小木屋裡睡覺 💤']];
 function isleAct(){const h=hourNow();return ACT.find(a=>h<a[0])}
-const PPL={};
-function personMesh(c){if(PPL[c])return PPL[c];const shirt=['#e0614a','#3f8fd6','#f0b53a','#5aa86a','#9a6ad0','#e07fb0'][c%6],hat=['#6a4a2a','#f2e6c8','#3a5a8a'][c%3];
-  return PPL[c]=[prismMesh([0,0,0],[0,.13,0],.05,.05,5,()=>['#4a4a58',1]),prismMesh([0,.13,0],[0,.34,0],.1,.075,6,()=>[shirt,1]),icoMesh(0,.43,0,.085,1,c+3,()=>['#f2c9a0',1.05],.12),coneMesh(0,.49,0,.1,.12,6,()=>[hat,1])]}
-function isleLife(L,i,x,y,zz){const act=isleAct()[1],T=hT,A=(rel,rad)=>isleAt(i,rel,rad),P2=[];
-  const put=(p,dy=0)=>{for(const m of personMesh(i*2+P2.length))emitMesh(L,m,x+p[0],y+.01+dy,zz+p[1]);P2.push(p)};
-  if(act==='walk'){for(let k=0;k<2;k++){const t=T*.25*(k?-1:1)+i+k*3,rad=k?1.2:2.0;put([Math.cos(t)*rad,Math.sin(t)*rad],Math.abs(Math.sin(T*7+k))*.04)}}
-  else if(act==='work'){const b=A(.55,2.9),o=A(.55+.25,3.25);put([b[0]+(o[0]-b[0])*1.2,b[1]+(o[1]-b[1])*1.2],Math.max(0,Math.sin(T*5))*.06);
-    const w=A(.95,2.45),h=A(0,1.4),u=(Math.sin(T*.6+i)+1)/2;put([w[0]+(h[0]-w[0])*u,w[1]+(h[1]-w[1])*u],Math.abs(Math.sin(T*7))*.04)}
-  else if(act==='lunch'){for(const sd of[-1,1]){const t=A(-.95,2.3),d=isleAt(i,-.95,1);put([t[0]+d[0]*.38*sd,t[1]+d[1]*.38*sd],-.08+Math.max(0,Math.sin(T*2+sd))*.02)}}
-  else if(act==='fish'){const e=A(2.0,IR0*.86);put(e);const tip=A(2.0,IR0+.9);emitMesh(L,prismMesh([0,.3,0],[tip[0]-e[0],.75,tip[1]-e[1]],.015,.01,4,()=>['#5a3a20',1]),x+e[0],y,zz+e[1]);
-    const g=A(-2.0,2.4),gd=isleAt(i,-2.0+Math.PI/2,1),u=Math.sin(T*.5+i)*.4;put([g[0]+gd[0]*u+isleAt(i,-2,1)[0]*.5,g[1]+gd[1]*u+isleAt(i,-2,1)[1]*.5],Math.abs(Math.sin(T*3))*.03)}
-  else if(act==='fire'){for(let k=0;k<2;k++){const t=k*2.4+.8;put([Math.cos(t)*.75,Math.sin(t)*.75],Math.sin(T*1.5+k)*.01)}
+// 島民：腿、手臂會擺動，頭髮／帽子、膚色、衣服都不一樣
+const PPL={},PSK=['#f2c9a0','#e0ad80','#c68c5e','#9a6844','#f5d6b8'],PSH=['#e0614a','#3f8fd6','#f0b53a','#5aa86a','#9a6ad0','#e07fb0','#2fb3a6','#f08a3c'],PPA=['#3e4a6a','#5a4a3a','#2f3640','#6a5a8a','#4a6a5a'],PHR=['#3a2a1e','#1e1a18','#8a5a2a','#d9a441','#b0473a','#6a6a72'];
+function personParts(c){if(PPL[c])return PPL[c];const sk=PSK[c%5],sh=PSH[(c*3+1)%8],hr2=PHR[(c*5+2)%6],hat=c%4===1,dress=c%5===3;
+  const o={sk,sh,pa:PPA[(c*7)%5],ms:[prismMesh([0,.16,0],[0,.36,0],dress?.1:.078,.064,7,()=>[sh,1]),
+    prismMesh([0,.355,0],[0,.375,0],.03,.03,5,()=>[sk,1]),icoMesh(0,.44,0,.072,1.05,c+3,()=>[sk,1.05],.1)]};
+  if(dress)o.ms.push(coneMesh(0,.12,0,.12,.14,7,()=>[sh,.95]));
+  o.ms.push(prismMesh([0,.14,0],[0,.17,0],.08,.08,7,()=>['#4a3424',1]));
+  if(hat){o.ms.push(prismMesh([0,.485,0],[0,.5,0],.13,.13,8,()=>['#e8d9a8',1]));o.ms.push(prismMesh([0,.5,0],[0,.56,0],.075,.065,8,()=>['#e8d9a8',1.05]));o.ms.push(prismMesh([0,.5,0],[0,.52,0],.077,.077,8,()=>['#c0533f',1]))}
+  else{o.ms.push(icoMesh(0,.47,-.0,.077,.62,c+40,()=>[hr2,1],.18));if(c%3===2)o.ms.push(icoMesh(0,.5,0,.035,1,c+80,()=>[hr2,1],.1))}
+  return PPL[c]=o}
+// pose：walk 走路、stand 站、sit 坐、chop 劈柴、fish 釣魚、carry 抱東西、wave 揮手
+function emitPerson(L,c,x,y,z,dir,pose,ph){const o=personParts(c),fx=Math.cos(dir),fz=Math.sin(dir),sx=-fz,sz=fx,lim=(a,b,r,col)=>emitMesh(L,prismMesh(a,b,r,r*.85,5,()=>[col,1]),x,y,z);
+  const sit=pose==='sit',bob=pose==='walk'?Math.abs(Math.sin(ph))*.025:0,oy=(sit?-.07:0)+bob;
+  for(const m of o.ms)emitMesh(L,m,x,y+oy,z);
+  // 眼睛：臉朝前面的兩個小點
+  for(const sd of[-1,1]){const ex=fx*.066+sx*.026*sd,ez=fz*.066+sz*.026*sd;emitMesh(L,EYEM,x+ex,y+oy+.45,z+ez)}
+  for(const sd of[-1,1]){const hx2=sx*.04*sd,hz=sz*.04*sd,hip=[hx2,.17+oy,hz];let ft;
+    if(sit)ft=[hx2+fx*.15,.06+oy,hz+fz*.15];else{const sw=pose==='walk'?Math.sin(ph)*sd*.07:0;ft=[hx2+fx*sw,0,hz+fz*sw]}
+    lim(hip,ft,.028,o.pa);emitMesh(L,boxMesh(ft[0]+fx*.02,ft[1],ft[2]+fz*.02,.05,.03,.075,'#3a2a20',dir+Math.PI/2),x,y,z)}
+  for(const sd of[-1,1]){const sh=[sx*.092*sd,.33+oy,sz*.092*sd];let a=0,side=0;
+    if(pose==='walk')a=-Math.sin(ph)*sd*.6;else if(pose==='chop')a=2.4-Math.max(0,Math.sin(ph))*2.0;else if(pose==='fish')a=1.1;else if(pose==='carry')a=1.3;else if(pose==='sit')a=.9;
+    else if(pose==='wave'&&sd>0){a=2.7;side=Math.sin(ph*2)*.4}else a=.08;
+    const L2=.16,hd=[sh[0]+(fx*Math.sin(a)+sx*sd*side)*L2,sh[1]-Math.cos(a)*L2,sh[2]+(fz*Math.sin(a)+sz*sd*side)*L2];
+    lim(sh,hd,.024,o.sh);emitMesh(L,HANDM[c%5],x+hd[0],y+hd[1],z+hd[2])}
+  if(pose==='chop'){const sw=2.4-Math.max(0,Math.sin(ph))*2.0,h=[fx*Math.sin(sw)*.17,.33+oy-Math.cos(sw)*.17,fz*Math.sin(sw)*.17],t=[fx*Math.sin(sw)*.36,.33+oy-Math.cos(sw)*.36,fz*Math.sin(sw)*.36];
+    lim(h,t,.014,'#7a5233');emitMesh(L,boxMesh(t[0],t[1]-.03,t[2],.08,.06,.02,'#a8b0b8',dir),x,y,z)}
+  if(pose==='carry')emitMesh(L,prismMesh([fx*.13+sx*.09,.24+oy,fz*.13+sz*.09],[fx*.13-sx*.09,.24+oy,fz*.13-sz*.09],.045,.045,6,()=>['#8a5a32',1]),x,y,z)}
+const EYEM=icoMesh(0,0,0,.012,1,1,()=>['#2a2220',1],0),HANDM=PSK.map((k,i)=>icoMesh(0,0,0,.026,1,i,()=>[k,1],0));
+function isleLife(L,i,x,y,zz){const act=isleAct()[1],T=hT,A=(rel,rad)=>isleAt(i,rel,rad);let n=0;
+  const put=(p,dir,pose,ph=0,dy=0)=>emitPerson(L,i*2+(n++)+3,x+p[0],y+.01+dy,zz+p[1],dir,pose,ph),toward=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0]);
+  if(act==='walk'){for(let k=0;k<2;k++){const sg=k?-1:1,t=T*.25*sg+i+k*3,rad=k?1.2:2.0;put([Math.cos(t)*rad,Math.sin(t)*rad],t+sg*Math.PI/2,'walk',T*7+k)}}
+  else if(act==='work'){const b=A(.55,2.9),o=A(.55+.25,3.25),p=[b[0]+(o[0]-b[0])*1.15,b[1]+(o[1]-b[1])*1.15];put(p,toward(p,b),'chop',T*5);
+    const w=A(.95,2.45),h=A(0,1.0),u=(Math.sin(T*.6+i)+1)/2,go=Math.cos(T*.6+i)>0,q=[w[0]+(h[0]-w[0])*u,w[1]+(h[1]-w[1])*u];put(q,go?toward(w,h):toward(h,w),go?'carry':'walk',T*7)}
+  else if(act==='lunch'){const t=A(-.95,2.3),d=isleAt(i,-.95,1);for(const sd of[-1,1]){const p=[t[0]+d[0]*.42*sd,t[1]+d[1]*.42*sd];put(p,toward(p,t),'sit',0)}}
+  else if(act==='fish'){const e=A(2.0,IR0*.84),dir=Math.atan2(e[1],e[0]);put(e,dir,'fish');const tip=A(2.0,IR0+.95);emitMesh(L,prismMesh([Math.cos(dir)*.15,.24,Math.sin(dir)*.15],[tip[0]-e[0],.72,tip[1]-e[1]],.013,.009,4,()=>['#5a3a20',1]),x+e[0],y,zz+e[1]);
+    const g0=A(-2.0,1.7),gd=isleAt(i,-2.0+Math.PI/2,1),u=Math.sin(T*.5+i)*.4,g=[g0[0]+gd[0]*u,g0[1]+gd[1]*u];put(g,Math.atan2(-g0[1],-g0[0])+Math.PI,Math.abs(Math.cos(T*.5+i))<.3?'stand':'walk',T*6)}
+  else if(act==='fire'){for(let k=0;k<2;k++){const t=k*2.4+.8,p=[Math.cos(t)*.75,Math.sin(t)*.75];put(p,t+Math.PI,(Math.sin(T*.8+k*2)>.6)?'wave':'sit',T*3)}
     const fl=.75+Math.sin(T*9)*.12+Math.sin(T*13+1)*.06;emitMesh(L,coneMesh(0,0,0,.2,.45*fl,5,()=>['#ff8a2a',1.5]),x,y+.06,zz);emitMesh(L,coneMesh(0,0,0,.1,.32*fl,4,()=>['#ffe27a',1.6]),x,y+.08,zz)}
   // 天黑或傍晚，窗戶亮燈；營火時煙囪冒煙
   const ro=ISLOT[i%ISLOT.length],cr=Math.cos(ro),sr=Math.sin(ro),c0=A(0,1.95),V=(a,b,c)=>[x+c0[0]+a*cr-c*sr,y+.01+b,zz+c0[1]+a*sr+c*cr];
   const lit2=NIGHT||EVE||act==='sleep';emitQuad(L,[V(-.59,.3,.1),V(-.59,.3,.36),V(-.59,.54,.36),V(-.59,.54,.1)],lit2?'#ffd86a':'#6a8aa8');
   emitQuad(L,[V(-.59,.02,-.38),V(-.59,.02,-.12),V(-.59,.48,-.12),V(-.59,.48,-.38)],'#6a4428');
-  if(act==='fire'||act==='lunch'||act==='sleep'&&NIGHT){for(let k=0;k<3;k++){const ph=(T*.35+k/3)%1,p=V(.32+ph*.3,1.5+ph*.9,.25);emitMesh(L,icoMesh(0,0,0,.07+ph*.1,1,k,()=>['#e8e8ee',1.2],.2),p[0]-x,p[1]-y,p[2]-zz)}}}
+  if(act==='fire'||act==='lunch'||act==='sleep'&&NIGHT){for(let k=0;k<3;k++){const ph=(T*.35+k/3)%1,p=V(.32+ph*.3,1.5+ph*.9,.25);emitMesh(L,icoMesh(0,0,0,.07+ph*.1,1,k,()=>['#e8e8ee',1.2],.2),p[0],p[1],p[2])}}}
 function isleEmit(L,i,x,y,zz,arriving){for(const m of isleMesh(i))emitMesh(L,m,x,y,zz);if(!arriving){isleLife(L,i,x,y,zz);for(const m of bridgeMesh(i))emitMesh(L,m)}}
 function isleBehind(x,y,z){return C(x,y,z)[2]>C(0,0,0)[2]+2}
 function isleBack(){if(!S.adv||!S.adv.cl)return;const n=Math.min(S.adv.cl,AZ.length),arr=S.adv.arr;for(let i=0;i<n;i++){const p=islePosNow(i);if(isleBehind(p[0],p[1],p[2])){const L=[];isleEmit(L,i,p[0],p[1],p[2],arr&&arr.i===i);L.sort((a,b)=>b.z-a.z);hx.lineJoin='round';hx.lineWidth=.8;for(const f of L)if(f.p)poly(f.p,f.c,HQ.seam?f.c:0);else if(f.f)f.f()}}}
@@ -2268,7 +2296,36 @@ function advIslands(items){const n=Math.min((S.adv&&S.adv.cl)||0,AZ.length),arr=
     // 島身和裝飾都是事先在原點做好的一整塊模型，只用位移畫出來：沒有重疊的面，不會閃爍破圖
     isleEmit(items,i,x,top,zz,arriving);
     if(!arriving){const c=P(x,top+.4,zz);if(c[2]>NEAR){const rr2=Math.max(22,c[3]*r*.8);hits.push({k:'isle',i,x0:c[0]-rr2,x1:c[0]+rr2,y0:c[1]-rr2*.6,y1:c[1]+rr2*.6,z:-.3})}}}}
-function gateItems(items){advGate(items);advIslands(items);
+// 主島上的小鎮：沿著邊緣幾間小屋，鎮民照遊戲時間出門散步、釣魚、看疊疊樂、回家睡覺
+const THOUSE=[.85,1.75,3.54,5.33].map((a,k)=>({a,x:Math.cos(a)*10.5,z:Math.sin(a)*10.5,wall:['#e3c79a','#c89a64','#d8b48a','#b98b5a'][k],roof:['#4f7fa8','#c0533f','#5b8a5a','#8a5aa0'][k]}));
+function cabinBase(h){const out=[],cx=h.x,cz=h.z,ro=h.a,cr=Math.cos(ro),sr=Math.sin(ro),V=(a,b,c)=>[cx+a*cr-c*sr,b,cz+a*sr+c*cr];
+  out.push(boxMesh(cx,0,cz,1.25,.8,1.1,h.wall,ro));out.push(boxMesh(cx,0,cz,1.32,.08,1.17,'#9a8a78',ro));
+  out.push(mkMesh([V(-.78,.78,-.68),V(.78,.78,-.68),V(.78,.78,.68),V(-.78,.78,.68),V(0,1.38,-.68),V(0,1.38,.68)],[[0,1,2,3],[0,4,5,3],[2,5,4,1],[0,1,4],[3,2,5]],()=>[h.roof,1]));
+  out.push(prismMesh(V(.35,1.0,.3),V(.35,1.55,.3),.09,.09,4,()=>['#8a7e74',1]));
+  // 門口的小路和花盆
+  out.push(boxMesh(...V(-.92,0,.31),.5,.02,.34,'#d9c49a',ro));
+  for(const sd of[-1,1]){const q=V(-.72,0,.31+.36*sd);out.push(prismMesh(q,[q[0],.12,q[2]],.07,.08,6,()=>['#b5653a',1]));out.push(icoMesh(q[0],.17,q[2],.08,.8,sd+5,()=>[sd>0?'#ff8fb1':'#ffd23f',1.1]))}
+  return out}
+const TMESH=THOUSE.map(cabinBase);
+function cabinLive(L,h,on,smoke){const cr=Math.cos(h.a),sr=Math.sin(h.a),V=(a,b,c)=>[h.x+a*cr-c*sr,b,h.z+a*sr+c*cr];
+  emitQuad(L,[V(-.632,.32,-.36),V(-.632,.32,-.08),V(-.632,.56,-.08),V(-.632,.56,-.36)],on?'#ffd86a':'#6a8aa8');
+  emitQuad(L,[V(-.632,.02,.44),V(-.632,.02,.18),V(-.632,.54,.18),V(-.632,.54,.44)],'#6a4428');
+  if(smoke)for(let k=0;k<3;k++){const ph=(hT*.35+k/3)%1,p=V(.35+ph*.3,1.6+ph*.9,.3);emitMesh(L,icoMesh(0,0,0,.07+ph*.1,1,k,()=>['#e8e8ee',1.2],.2),p[0],p[1],p[2])}}
+function townItems(items){const f=gameHourF(),T=hT,night=NIGHT||EVE;
+  THOUSE.forEach((h,k)=>{for(const m of TMESH[k])emitMesh(items,m);cabinLive(items,h,night||f<6||f>=22,f>=17||f<8)});
+  const ck=$('hclock'),ct=clockTxt();if(ck&&ck.textContent!==ct)ck.textContent=ct;
+  const door=h=>{const c=Math.cos(h.a),s2=Math.sin(h.a);return[h.x-c*1.05-s2*.31,h.z-s2*1.05+c*.31]},ringAt=a=>[Math.cos(a)*7.3,Math.sin(a)*7.3],lerp=(p,q,u)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u],dirTo=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0]);
+  for(let k=0;k<5;k++){const h=THOUSE[k%4],d=door(h),sg=k%2?1:-1,sp=.07+k*.012,a0=h.a+(k===4?.5:0);
+    // 早上 6–7 點出門、晚上 21–22 點回家，中間在環狀步道上散步
+    const walkA=a0+sg*((f-7+24)%24)*sp*6,walk=()=>{const a=walkA+Math.sin(T*.05+k)*.02,p=ringAt(a);emitPerson(items,20+k,p[0],0,p[1],a+sg*Math.PI/2,'walk',T*7+k)};
+    if(f<6||f>=22)continue;
+    if(f<7){const r=ringAt(a0),u=f-6,p=lerp(d,r,u);emitPerson(items,20+k,p[0],0,p[1],dirTo(d,r),'walk',T*7+k);continue}
+    if(f>=21){const r=ringAt(walkA),u=f-21,p=lerp(r,d,u);emitPerson(items,20+k,p[0],0,p[1],dirTo(r,d),'walk',T*7+k);continue}
+    if(k===0&&f>=14&&f<17){const p=[-4.25,5.9];emitPerson(items,20,p[0],0,p[1],Math.PI+.15,'fish');emitMesh(items,prismMesh([-.15,.24,0],[-.9,.62,-.1],.013,.009,4,()=>['#5a3a20',1]),p[0],0,p[1]);continue}
+    if(k===1&&f>=10&&f<13){const p=[GSTK[0]-1.25,GSTK[1]+.55];emitPerson(items,21,p[0],0,p[1],dirTo(p,GSTK),Math.sin(T*.7)>.7?'wave':'sit',T*3);continue}
+    if(f>=19){const p=lerp(d,[h.x,h.z],-.35+.1*k%2);emitPerson(items,20+k,p[0]+(k===4?.5:0),0,p[1],h.a+Math.PI+(k===4?.8:0),Math.sin(T*.6+k)>.75?'wave':'stand',T*3);continue}
+    walk()}}
+function gateItems(items){advGate(items);advIslands(items);townItems(items);
   // 積木塔
   for(let i=0;i<6;i++){const ox=(hr(i+900)-.5)*.26,oz=(hr(i+910)-.5)*.26;emitMesh(items,boxMesh(GSTK[0]+ox,i*.32,GSTK[1]+oz,.95-i*.04,.32,.95-i*.04,GBC[i],(hr(i+920)-.5)*.5))}
   // 礦坑口的木框
@@ -2875,7 +2932,7 @@ function spParts(id,t,moving){const step=moving?Math.abs(Math.sin(t*7))*.06:0,P=
 // ---- 樹靈自由走動：每隻自己挑目的地、繞開障礙物、走到了會停下來東張西望 ----
 const SPST={};let spT0=0;
 const SPSPD={moss:.55,ember:1.2,stag:.95,elder:.38,lumen:2.4,dew:.7,whale:1.6,bell:1.1};
-function spObst(walker){const o=[[0,0,S.tree.lv>=3?2.1:1.2],[GSTK[0],GSTK[1],1.1],[GMIN[0],GMIN[1],1.5],[NEST[0],NEST[1],1.0],[GADV[0],GADV[1],1.4]];
+function spObst(walker){const o=[...THOUSE.map(h=>[h.x,h.z,1.1]),[0,0,S.tree.lv>=3?2.1:1.2],[GSTK[0],GSTK[1],1.1],[GMIN[0],GMIN[1],1.5],[NEST[0],NEST[1],1.0],[GADV[0],GADV[1],1.4]];
   if(walker)o.push([-6.6,6.2,2.5]);
   for(const d of DECO){if(d[0]==='bush')o.push([d[1],d[2],d[3]*.75]);else if(d[0]==='rock')o.push([d[1],d[2],d[3]*.6]);else if(d[0]==='lamp')o.push([d[1],d[2],.35])}return o}
 const spFree=(x,z,ob,m)=>Math.hypot(x,z)<12&&ob.every(q=>Math.hypot(x-q[0],z-q[1])>q[2]+m);
