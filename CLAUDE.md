@@ -11,7 +11,9 @@
 
 ## 協作流程（很重要）
 
-- **不要直接推 `main`。** 每次改動都開新分支（例如 `feat/島民對話`、`fix/手機按鈕`），改完發 Pull Request，由 Howard 合併。
+- **不要直接推 `main`。** 每次改動都開新分支（例如 `feat/島民對話`、`fix/手機按鈕`），改完發 Pull Request。
+  - **Howard 自己（或替 Howard 工作的 Claude）的改動**：發完 PR、測試通過後直接合併，不用等確認（Howard 的指示）。
+  - **朋友的改動**：發 PR 後等 Howard 看過、由 Howard 合併。
 - 動手前一定先 `git pull`，因為有兩個人（兩個 Claude）同時在改。
 - 整個遊戲只有一個 `index.html`，衝突很常見：一次 PR 只做一件事，改動範圍盡量小，不要順手重排或重新格式化不相關的程式碼。
 - GitHub 上的 `main` 是唯一的正式版本。claude.ai 上的 artifact 只是 Howard 那邊的預覽，不要以它為準。
