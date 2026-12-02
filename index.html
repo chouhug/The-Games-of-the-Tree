@@ -3185,7 +3185,7 @@ setInterval(()=>{if(cloudUser&&!$('mnp').hidden)cloudUI()},10000);
 /* ================= 管理員介面（製作人測試用） =================
    GitHub 版：用製作人的 Google 帳號登入才會出現。Claude 預覽、本機測試：直接出現（只有製作人看得到）。
    注意：這是單機遊戲，檢查放在瀏覽器端，只用來方便測試，不是防作弊。 */
-const ADMIN_EMAILS=['chouhug@gmail.com'];
+const ADMIN_EMAILS=['chouhug@gmail.com','yttanchen@gmail.com'];
 const isAdmin=()=>!CLOUD_OK||(cloudUser&&ADMIN_EMAILS.includes((cloudUser.email||'').toLowerCase()));
 // 開關類的測試設定（只存在這台瀏覽器）
 let ADMF={god:0,perf:0,ts:1,hour:-1,fps:0};try{Object.assign(ADMF,JSON.parse(localStorage.getItem('stackcash_admf')||'{}'))}catch(e){}

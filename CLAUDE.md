@@ -53,7 +53,7 @@
 - **小遊戲**：挖礦的區域叫 `ZONES`，冒險的區域叫 `AZ`（兩個名字分開，不要再撞名）。冒險相關狀態在 `S.adv`。
 - **浮島與小鎮**：`islePos`、`isleMesh`、`isleLife`、`bridgeMesh` 負責浮島；`THOUSE`、`townItems`、`emitPerson` 負責主島小屋和島民。
 - **雲端存檔**：Firebase Google 登入，Firestore `saves/{uid}`，只在 `chouhug.github.io` 上啟用（`CLOUD_OK`）。
-- **管理員工具**：🛠 側邊抽屜（`admUI`、`ADMF`），只給 chouhug@gmail.com，本機打開檔案時也會出現。可以跳天色、開無敵、加速，測試很方便。
+- **管理員工具**：🛠 側邊抽屜（`admUI`、`ADMF`），只給 `ADMIN_EMAILS` 裡的帳號（chouhug@gmail.com、yttanchen@gmail.com），本機打開檔案時也會出現。可以跳天色、開無敵、加速，測試很方便。
 
 ## 測試
 
