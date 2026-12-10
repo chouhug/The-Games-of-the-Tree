@@ -316,6 +316,38 @@ h1{font:900 clamp(26px,4vw,36px)/1.05 "Noto Sans TC",sans-serif;margin:0 0 4px;t
 .loop{margin-top:6px;background:#f4efe4;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;font-size:12px}.loop>b{font-size:13px}
 .loop div{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.loop span{font-weight:900;color:#2a2a2a}.loop i{font-style:normal;color:#e0761a;font-weight:800}.loop em{font-style:normal;color:#6b6457}
 .spb{background:#2fa39a;box-shadow:0 4px 0 #1f746d,0 6px 14px rgba(0,0,0,.2)}
+.bdb{background:#c9752f;box-shadow:0 4px 0 #8f4f18,0 6px 14px rgba(0,0,0,.2)}
+#v-hub.bmode .htop,#v-hub.bmode .tbtns,#v-hub.bmode .gate,#v-hub.bmode .hhint,#v-hub.bmode .vbtn{opacity:0;pointer-events:none}
+#v-hub.bmode .htop *,#v-hub.bmode .tbtns *,#v-hub.bmode .vbtn *{pointer-events:none!important}
+.bdock{position:absolute;left:10px;right:10px;bottom:10px;max-width:760px;margin:0 auto;background:rgba(255,255,255,.96);color:#1d2a1f;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;z-index:6}
+.bdock[hidden]{display:none}
+body.bmode #admfab,body.bmode #admd{display:none}
+.bdh{display:flex;align-items:center;gap:10px;min-width:0}
+.bdh>b{font-weight:900;font-size:16px;flex:none}
+.btabs{display:flex;gap:4px;background:#eef3ea;border-radius:99px;padding:3px;flex:none}
+.btabs button{border:0;background:transparent;border-radius:99px;padding:0 12px;min-height:30px;font:800 13px "Noto Sans TC",sans-serif;color:#4b5a4c;display:flex;align-items:center;gap:4px;cursor:pointer}
+.btabs button.on{background:#fff;color:#1d2a1f;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.btabs i{font-style:normal;background:#c9752f;color:#fff;border-radius:99px;min-width:18px;height:18px;font:800 11px/18px "Baloo 2",sans-serif;padding:0 4px}
+.btabs i:empty{display:none}
+.bwal{margin-left:auto;font:800 13px "Baloo 2","Noto Sans TC",sans-serif;color:#4b5a4c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bdone{border:0;border-radius:99px;background:#2f9e5a;color:#fff;font:900 14px "Noto Sans TC",sans-serif;min-height:34px;padding:0 16px;box-shadow:0 3px 0 #1f6e3d;flex:none;cursor:pointer}
+.bmsg{font-size:13px;color:#4b5a4c;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:30px}
+.bmsg b{color:#1d2a1f}
+.bmsg button{border:0;border-radius:99px;background:#eef3ea;color:#1d2a1f;font:800 13px "Noto Sans TC",sans-serif;min-height:30px;padding:0 12px;cursor:pointer}
+.bmsg button.warn{background:#fde4dc;color:#a8361b}
+.blist{display:flex;gap:8px;overflow-x:auto;overscroll-behavior:contain;padding-bottom:4px;scrollbar-width:thin}
+.bcard{flex:none;width:106px;border:2px solid transparent;border-radius:14px;background:#f5f7f2;padding:6px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit;color:inherit;text-align:center}
+.bcard.sel{border-color:#c9752f;background:#fff6ec}
+.bcard.no{opacity:.55}
+.bcard svg{width:36px;height:36px;flex:none}
+.bcard b{font-size:14px;line-height:1.2}
+.bcard small{font-size:11.5px;color:#5d6b5e;line-height:1.25}
+.bcard small.fx{color:#2f7a45;font-weight:700}
+.bcard .pr{font:800 12px "Baloo 2","Noto Sans TC",sans-serif;color:#1d2a1f;line-height:1.25}
+.bcard .pr .lack{color:#d9480f}
+.bempty{font-size:13px;color:#5d6b5e;padding:12px 4px}
+@media(max-width:600px){.bdh>b{display:none}.bdock{left:6px;right:6px;bottom:6px;padding:8px 8px 10px}.bcard{width:96px}.bmsg{font-size:12.5px}.tbrow .tkb{padding:0 11px!important;font-size:13px}}
+
 .tbrow{display:flex;gap:8px;justify-content:center;align-items:center}
 .spbox{width:min(560px,100%);height:100%;position:relative}
 .tkxb{background:#eee8dc;color:#2a2a2a;width:44px;height:44px;border-radius:50%;font-size:18px;flex:none}
@@ -630,7 +662,7 @@ textarea{width:100%;font:13px/1.4 ui-monospace,monospace;border-radius:12px;bord
       <div class="hwal"><div class="hp" id="hnp" hidden title="養分：樹靈冒險取得"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 21C6 18 4 13 6 6c4 0 8 2 9 6 1-3 3-5 6-5 0 8-3 12-9 14z" fill="#59d98e"/><path d="M12 21c0-5 1-8 3-10" stroke="#2f8a55" stroke-width="1.6" fill="none"/></svg><b id="hnut">0</b></div><div class="hp" id="hwp" hidden><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.5c4.5 5.5 7 9 7 12a7 7 0 0 1-14 0c0-3 2.5-6.5 7-12z" fill="#4aa8ff"/><path d="M9 15a3 3 0 0 0 3 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><b id="hwater">0</b></div><div class="hp"><svg viewBox="0 0 24 24" width="24" height="24"><g stroke="#f59f00" stroke-width="2.4" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g><circle cx="12" cy="12" r="5.2" fill="#ffc21a"/></svg><b id="hsun">0</b></div><div class="hp" title="樹液：大樹自己的貨幣"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2.5c4.2 5.2 6.5 8.6 6.5 11.8a6.5 6.5 0 0 1-13 0c0-3.2 2.3-6.6 6.5-11.8z" fill="#e8a33a"/><path d="M12 2.5c4.2 5.2 6.5 8.6 6.5 11.8a6.5 6.5 0 0 1-6.5 6.5z" fill="#c9801c"/><path d="M9.2 14.5a3 3 0 0 0 2.6 3" stroke="#fff3d6" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><b id="hcoins">0</b></div><div class="hp"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 3h12l4 6-10 12L2 9z" fill="#8b5cf6"/><path d="M6 3l3 6h6l3-6M2 9h20M9 9l3 12 3-12" fill="none" stroke="#d9ccff" stroke-width="1.2"/></svg><b id="hgems">3</b></div></div>
     </div>
     <div class="tbtns" id="tbtns">
-      <div class="tbrow"><button id="tkbtn" class="tkb"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 22V12M12 12l-5-5M12 14l5-5M12 9V4" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="7" cy="7" r="2.6" fill="#fff"/><circle cx="17" cy="9" r="2.6" fill="#fff"/><circle cx="12" cy="4" r="2.6" fill="#fff"/></svg>升級樹<i id="tkn"></i></button><button id="dqbtn" class="tkb dqb"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="#fff"/><path d="M8.5 9l1.6 1.6L13 7.7M8.5 14.5l1.6 1.6 2.9-2.9" stroke="#e0761a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M15 9.5h1.6M15 15h1.6" stroke="#e0761a" stroke-width="2" stroke-linecap="round"/></svg>委託<i id="dqn"></i></button><button id="spbtn" class="tkb spb" hidden><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3c4 4 7 7 7 11a7 7 0 0 1-14 0c0-4 3-7 7-11z" fill="#fff"/><circle cx="9.5" cy="13" r="1.6" fill="#2fa39a"/><circle cx="14.5" cy="13" r="1.6" fill="#2fa39a"/></svg>樹靈<i id="spn"></i></button></div>
+      <div class="tbrow"><button id="tkbtn" class="tkb"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 22V12M12 12l-5-5M12 14l5-5M12 9V4" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="7" cy="7" r="2.6" fill="#fff"/><circle cx="17" cy="9" r="2.6" fill="#fff"/><circle cx="12" cy="4" r="2.6" fill="#fff"/></svg>升級樹<i id="tkn"></i></button><button id="dqbtn" class="tkb dqb"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="#fff"/><path d="M8.5 9l1.6 1.6L13 7.7M8.5 14.5l1.6 1.6 2.9-2.9" stroke="#e0761a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M15 9.5h1.6M15 15h1.6" stroke="#e0761a" stroke-width="2" stroke-linecap="round"/></svg>委託<i id="dqn"></i></button><button id="spbtn" class="tkb spb" hidden><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3c4 4 7 7 7 11a7 7 0 0 1-14 0c0-4 3-7 7-11z" fill="#fff"/><circle cx="9.5" cy="13" r="1.6" fill="#2fa39a"/><circle cx="14.5" cy="13" r="1.6" fill="#2fa39a"/></svg>樹靈<i id="spn"></i></button><button id="bdbtn" class="tkb bdb" hidden><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 20h16M6 20V11l6-5 6 5v9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="#fff"/></svg>建造<i id="bdn"></i></button></div>
 <div class="tb3">
       <button id="fert" class="sb" title="施肥：花 3 顆寶石，成長 +50%"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 21c0-6 2-10 8-13-1 7-4 11-8 13zM12 21c0-5-2-8-7-10 0 6 3 9 7 10z" fill="#43a047"/></svg><span>施肥</span><em id="fertc">3 寶石</em></button>
       <button id="water" class="wb"><svg viewBox="0 0 48 40" width="44" height="36"><path d="M8 12h22v20a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#fff"/><path d="M28 24l14-12 3 3-14 13z" fill="#fff"/><path d="M8 18c-6 0-7 10 0 10" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="44" cy="10" r="2" fill="#bfe6ff"/><circle cx="46" cy="16" r="1.6" fill="#bfe6ff"/></svg><span>澆水</span><em id="wcost">$20</em><em class="ws"><svg viewBox="0 0 24 24" width="12" height="12"><circle cx="12" cy="12" r="6" fill="#ffd23f"/></svg><b id="wsun">4</b><span id="wwatb" hidden><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="#7cc8ff"/></svg><b id="wwat">0</b></span><span id="wnutb" hidden><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 21C6 18 4 13 6 6c4 0 8 2 9 6 1-3 3-5 6-5 0 8-3 12-9 14z" fill="#59d98e"/><path d="M12 21c0-5 1-8 3-10" stroke="#2f8a55" stroke-width="1.6" fill="none"/></svg><b id="wnut">0</b></span></em></button>
@@ -638,6 +670,11 @@ textarea{width:100%;font:13px/1.4 ui-monospace,monospace;border-radius:12px;bord
       </div>
     </div>
     <div class="banner" id="hbanner"></div>
+    <div class="bdock" id="bdock" hidden role="dialog" aria-label="建造">
+      <div class="bdh"><b>建造</b><div class="btabs" id="btabs"><button data-t="shop" class="on">商店</button><button data-t="inv">我的物品<i id="binvn"></i></button></div><span class="bwal" id="bwal"></span><button id="bdone" class="bdone">完成</button></div>
+      <div class="bmsg" id="bmsg"></div>
+      <div class="blist" id="blist"></div>
+    </div>
     <div class="tut" id="tut" hidden><div class="tuth" id="tuth"></div><div class="tutb" id="tutb"></div></div>
     <div class="tk" id="tk" hidden><div class="tkbox tkfull" role="dialog" aria-label="升級樹">
       <div class="tkhead"><div><b>升級樹</b><small>拖曳移動、滾輪或雙指縮放，點卡片直接購買</small></div><button id="tkx" aria-label="關閉">✕</button></div>
@@ -879,9 +916,9 @@ const ACH=[
  ['tree30','世界樹','大樹長成「世界樹」（Lv 30）',()=>S.tree.lv>=30,100000]
 ];
 const freshU=()=>Object.fromEntries(UP.map(u=>[u[0],0]));
-const fresh=()=>({sap:0,sapAll:0,sapInit:1,sp:{own:{},act:[],nest:[]},ore:{},fossil:0,aseed:0,mine:{drill:0,fuel:0,cargo:0,cool:0,armor:0,best:0,trips:0,maxL:0},tl:{},sun:0,sunAll:0,water:0,nutr:0,tk:{},tree:{lv:0,p:0},fruit:0,fruitT:Date.now(),gems:3,maxSc:0,coins:0,lv:0,best:0,sel:0,u:freshU(),stars:0,earned:0,life:0,reb:0,done:{},got:{},sound:true,music:true,vol:.6,tut:0,last:Date.now(),day:'',streak:0});
+const fresh=()=>({sap:0,sapAll:0,sapInit:1,sp:{own:{},act:[],nest:[]},ore:{},fossil:0,aseed:0,mine:{drill:0,fuel:0,cargo:0,cool:0,armor:0,best:0,trips:0,maxL:0},tl:{},sun:0,sunAll:0,water:0,nutr:0,tk:{},tree:{lv:0,p:0},fruit:0,fruitT:Date.now(),gems:3,maxSc:0,coins:0,lv:0,best:0,sel:0,u:freshU(),stars:0,earned:0,life:0,reb:0,done:{},got:{},sound:true,music:true,vol:.6,tut:0,last:Date.now(),day:'',streak:0,bld:{inv:{},pl:[]}});
 let S=fresh();
-function load(o){S=Object.assign(fresh(),o||{});S.tree=Object.assign({lv:0,p:0},(o&&o.tree)||{});S.tk=Object.assign({},(o&&o.tk)||{});S.tl=Object.assign({},(o&&o.tl)||{});S.ore=Object.assign({},(o&&o.ore)||{});S.mine=Object.assign({drill:0,fuel:0,cargo:0,cool:0,armor:0,best:0,trips:0,maxL:0},(o&&o.mine)||{});if(S.mine.bestM==null)S.mine.bestM=(S.mine.best||0)*2;if(o&&o.sapInit==null)S.sapInit=0;S.sp=Object.assign({own:{},act:[],nest:[]},(o&&o.sp)||{});SPD=true;S._mig=!(o&&o.tl)&&Object.keys(S.tk).length>0;S.u=Object.assign(freshU(),(o&&o.u)||{});S.done=Object.assign({},S.done);S.got=Object.assign({},S.got);if(!S.life)S.life=S.coins;if(!S.earned)S.earned=S.coins}
+function load(o){S=Object.assign(fresh(),o||{});S.tree=Object.assign({lv:0,p:0},(o&&o.tree)||{});S.tk=Object.assign({},(o&&o.tk)||{});S.tl=Object.assign({},(o&&o.tl)||{});S.ore=Object.assign({},(o&&o.ore)||{});S.mine=Object.assign({drill:0,fuel:0,cargo:0,cool:0,armor:0,best:0,trips:0,maxL:0},(o&&o.mine)||{});if(S.mine.bestM==null)S.mine.bestM=(S.mine.best||0)*2;if(o&&o.sapInit==null)S.sapInit=0;S.sp=Object.assign({own:{},act:[],nest:[]},(o&&o.sp)||{});SPD=true;S._mig=!(o&&o.tl)&&Object.keys(S.tk).length>0;S.u=Object.assign(freshU(),(o&&o.u)||{});S.done=Object.assign({},S.done);S.got=Object.assign({},S.got);if(!S.life)S.life=S.coins;if(!S.earned)S.earned=S.coins;S.bld=Object.assign({inv:{},pl:[]},(o&&o.bld)||{});S.bld.inv=Object.assign({},S.bld.inv);S.bld.pl=(S.bld.pl||[]).slice();BLDD=true}
 try{const s=JSON.parse(localStorage.getItem('stackcash3')||'null');if(s)load(s);else{const o=JSON.parse(localStorage.getItem('stackcash2')||'null');if(o)load({best:o.best||0,done:o.done,got:o.got,sound:o.sound!==false,tut:o.tut||0,day:o.day||'',streak:o.streak||0})}}catch(e){}
 const save=()=>{S.last=Date.now();try{localStorage.setItem('stackcash3',JSON.stringify(S))}catch(e){}};
 
@@ -988,6 +1025,8 @@ const tl=id=>(S.tl&&S.tl[id])||0;
 const hasT=id=>tl(id)>0;
 // 加成＝升級樹＋在棲位上的樹靈
 var SPFX={a:{},m:{}},SPD=true;
+// 建造：島上蓋好的功能建築給的加成（擺在島上才算，放在背包裡不算）
+var BLDFX={a:{},m:{}},BLDD=true,BLD,BINI=false;
 // 淨化後飄來的浮島，每座給一個遊戲一項永久加成（冒險 → 其他遊戲）
 const ISLEB=[{k:'sun',o:'a',v:.25,t:'疊疊樂陽光 +25%'},{k:'wyield',o:'a',v:.25,t:'挖礦挖到的水 +25%'},{k:'fval',o:'a',v:.3,t:'果實價值 +30%'},{k:'mheat',o:'m',v:.85,t:'挖礦高溫和岩漿傷害 -15%'},{k:'inc',o:'a',v:.1,t:'所有收益 +10%'}];
 const isleN=()=>Math.min(ISLEB.length,(S&&S.adv&&S.adv.cl)||0);
@@ -997,8 +1036,8 @@ const ZU=[[2,{k:'sun',o:'a',v:.2},'疊疊樂陽光 +20%'],[4,{k:'mdrill',o:'a',v
  [16,{k:'advhp',o:'a',v:.15},'冒險隊伍生命 +15%'],[19,{k:'dqx',o:'a',v:.5},'每日委託獎勵 +50%'],[23,{k:'inc',o:'a',v:.15},'所有收益 +15%'],[27,{k:'wcost',o:'m',v:.9},'澆水花費 -10%'],
  [32,{k:'treeB',o:'a',v:.02},'大樹加成每級 +2%'],[36,{k:'fval',o:'a',v:.5},'果實價值 +50%'],[41,{k:'inc',o:'a',v:.25},'所有收益 +25%']];
 const zuOn=()=>ZU.filter(z=>((S&&S.maxSc)||0)>=z[0]);
-function TA(k){if(SPD&&SPEC)spRecalc();let s=0;for(const n of TL)if(n.k===k&&n.o==='add')s+=n.v*tl(n.id);for(let i=0;i<isleN();i++)if(ISLEB[i].k===k&&ISLEB[i].o==='a')s+=ISLEB[i].v;for(const z of zuOn())if(z[1].k===k&&z[1].o==='a')s+=z[1].v;return s+(SPFX.a[k]||0)}
-function TM(k){if(SPD&&SPEC)spRecalc();let s=1;for(const n of TL)if(n.k===k&&n.o==='mul')s*=n.v**tl(n.id);for(let i=0;i<isleN();i++)if(ISLEB[i].k===k&&ISLEB[i].o==='m')s*=ISLEB[i].v;for(const z of zuOn())if(z[1].k===k&&z[1].o==='m')s*=z[1].v;return s*(SPFX.m[k]||1)}
+function TA(k){if(SPD&&SPEC)spRecalc();let s=0;for(const n of TL)if(n.k===k&&n.o==='add')s+=n.v*tl(n.id);for(let i=0;i<isleN();i++)if(ISLEB[i].k===k&&ISLEB[i].o==='a')s+=ISLEB[i].v;for(const z of zuOn())if(z[1].k===k&&z[1].o==='a')s+=z[1].v;if(BLDD&&BINI)bldRecalc();return s+(SPFX.a[k]||0)+(BLDFX.a[k]||0)}
+function TM(k){if(SPD&&SPEC)spRecalc();let s=1;for(const n of TL)if(n.k===k&&n.o==='mul')s*=n.v**tl(n.id);for(let i=0;i<isleN();i++)if(ISLEB[i].k===k&&ISLEB[i].o==='m')s*=ISLEB[i].v;for(const z of zuOn())if(z[1].k===k&&z[1].o==='m')s*=z[1].v;if(BLDD&&BINI)bldRecalc();return s*(SPFX.m[k]||1)*(BLDFX.m[k]||1)}
 const talentM=()=>(1+TA('inc'))*TM('incx')*(1+TA('blk'));
 const tlCost=n=>Math.ceil(n.c*n.g**tl(n.id));
 const tlCur=n=>n.cur||TLB[n.b][1];
@@ -1695,7 +1734,7 @@ $('skins').addEventListener('click',e=>{const b=e.target.closest('.sk');if(!b||b
 let rebArm=0;
 $('rebBtn').addEventListener('click',()=>{const g=starGain();if(g<1)return;
   if(!rebArm){rebArm=1;$('rebBtn').textContent='確定？再點一次轉生';setTimeout(()=>{rebArm=0;light()},3000);return}
-  rebArm=0;const keep={stars:S.stars+g,best:S.best,life:S.life,reb:S.reb+1,done:S.done,got:S.got,sound:S.sound,music:S.music,vol:S.vol,tut:S.tut,day:S.day,streak:S.streak,gems:S.gems+5,maxSc:S.maxSc,tk:S.tk,tl:S.tl,sun:S.sun,sunAll:S.sunAll,water:S.water,nutr:S.nutr,sap:S.sap,sapAll:S.sapAll,sapInit:1,sp:S.sp,ore:S.ore,fossil:S.fossil,aseed:S.aseed,mine:S.mine,lv:Math.floor(TA('startLv')),tree:S.tree,fruit:S.fruit,fruitT:S.fruitT,adv:S.adv,dq:S.dq,tut2:S.tut2,tutH:S.tutH};   // 疊疊樂轉生只清疊疊樂的東西，大樹、冒險、委託、教學進度都保留
+  rebArm=0;const keep={stars:S.stars+g,best:S.best,life:S.life,reb:S.reb+1,done:S.done,got:S.got,sound:S.sound,music:S.music,vol:S.vol,tut:S.tut,day:S.day,streak:S.streak,gems:S.gems+5,maxSc:S.maxSc,tk:S.tk,tl:S.tl,sun:S.sun,sunAll:S.sunAll,water:S.water,nutr:S.nutr,sap:S.sap,sapAll:S.sapAll,sapInit:1,sp:S.sp,ore:S.ore,fossil:S.fossil,aseed:S.aseed,mine:S.mine,lv:Math.floor(TA('startLv')),tree:S.tree,fruit:S.fruit,fruitT:S.fruitT,adv:S.adv,dq:S.dq,tut2:S.tut2,tutH:S.tutH,bld:S.bld};   // 疊疊樂轉生只清疊疊樂的東西，大樹、冒險、委託、教學進度都保留
   S=Object.assign(fresh(),keep);state='ready';resetTower();
   const m=$('msg');m.style.display='';m.innerHTML='<h2>轉生完成</h2><p>獲得 '+fmt(g)+' 星塵，所有收益 x'+(starM()<100?starM().toFixed(1):fmt(starM()))+'</p><span class="pill">點一下重新出發</span>';
   checkAch();save();ui();SFX.reb()});
@@ -2019,7 +2058,7 @@ function hframe(ts){
   if(!GLON&&raw>0&&raw<120){HQ.acc+=raw;HQ.n++;if(HQ.acc>1200){const avg=HQ.acc/HQ.n;HQ.acc=HQ.n=0;
     if(avg>30&&HQ.rs>HQ.min()+.01){HQ.rs=Math.max(HQ.min(),HQ.rs*.85);HQ.good=0;hsize()}else if(avg<20&&HQ.rs<1){if(++HQ.good>=2){HQ.rs=Math.min(1,HQ.rs*1.12);HQ.good=0;hsize()}}else HQ.good=0}}
   ensureTree();
-  if(VIEW){flyStep(dt);CYK+=(.5-CYK)*Math.min(1,dt*4)}else{CYK+=(.56-CYK)*Math.min(1,dt*4);
+  if(VIEW){flyStep(dt);CYK+=(.5-CYK)*Math.min(1,dt*4)}else{CYK+=((BUILD.on?bCYK():.56)-CYK)*Math.min(1,dt*4);
   if(cam3.auto)cam3.yaw+=dt*.12;else if((cam3.idle+=dt)>4)cam3.auto=true;
   LOOKY+=(Math.min(7,TREE.top*.42)-LOOKY)*Math.min(1,dt*2);
   cam3.dist+=(Math.max(20,13+TREE.top*1.45)*cam3.zm*cam3.fit-cam3.dist)*Math.min(1,dt*2);}   // 樹越大鏡頭拉越遠
@@ -2325,7 +2364,150 @@ function townItems(items){const f=gameHourF(),T=hT,night=NIGHT||EVE;
     if(k===1&&f>=10&&f<13){const p=[GSTK[0]-1.25,GSTK[1]+.55];emitPerson(items,21,p[0],0,p[1],dirTo(p,GSTK),Math.sin(T*.7)>.7?'wave':'sit',T*3);continue}
     if(f>=19){const p=lerp(d,[h.x,h.z],-.35+.1*k%2);emitPerson(items,20+k,p[0]+(k===4?.5:0),0,p[1],h.a+Math.PI+(k===4?.8:0),Math.sin(T*.6+k)>.75?'wave':'stand',T*3);continue}
     walk()}}
-function gateItems(items){advGate(items);advIslands(items);townItems(items);
+// ===== 建造：在主島和淨化後的浮島上，用商店買來的東西自己蓋 =====
+// 功能建築：每座給一個小遊戲一點加成（每種最多 3 座，要擺在島上才算）；裝飾：純好看，不限數量
+// 價格的 secs＝「現在每秒樹液 × 幾秒」，大樹越大價格跟著變，前期也買得起；功能建築另外要其他小遊戲的資源（循環）
+BLD=[
+ {id:'mill',n:'風車',f:1,k:'sun',o:'a',v:.06,l:'疊疊樂陽光 +6%',c:{secs:180,o_cu:20}},
+ {id:'wtower',n:'水塔',f:1,k:'wyield',o:'a',v:.06,l:'挖礦挖到的水 +6%',c:{secs:180,o_coal:40}},
+ {id:'mhut',n:'礦工小屋',f:1,k:'dbl',o:'a',v:.02,l:'礦石變兩倍 +2%',c:{secs:300,o_fe:15}},
+ {id:'hive',n:'蜂箱',f:1,k:'fval',o:'a',v:.08,l:'果實價值 +8%',c:{secs:240,gem:3}},
+ {id:'lhouse',n:'燈塔',f:1,k:'nutg',o:'a',v:.08,l:'冒險帶回的養分 +8%',c:{secs:300,o_ag:8}},
+ {id:'shrine',n:'樹神祠',f:1,k:'inc',o:'a',v:.02,l:'所有收益 +2%',c:{secs:600,gem:12}},
+ {id:'pine',n:'小松樹',c:{secs:25}},{id:'flowers',n:'花叢',c:{secs:15}},{id:'fence',n:'木柵欄',c:{secs:10}},
+ {id:'bench',n:'長椅',c:{secs:30}},{id:'flag',n:'旗子',c:{secs:30}},{id:'lantern',n:'石燈籠',c:{secs:40}},
+ {id:'scare',n:'稻草人',c:{secs:40}},{id:'lamp',n:'路燈',c:{secs:50}},{id:'tent',n:'帳篷',c:{secs:60}},
+ {id:'swing',n:'鞦韆',c:{secs:70}},{id:'statue',n:'幾何石雕',c:{secs:90,gem:2}},{id:'fountain',n:'噴水池',c:{secs:120,gem:1}}];
+const BLDM={};BLD.forEach(b=>BLDM[b.id]=b);
+const BMAX=3,BUILD={on:false,tab:'shop',sel:null,pick:-1},BSCR=[];
+function bldRecalc(){BLDD=false;const a={},m={};for(const p of S.bld.pl){const b=BLDM[p.id];if(!b||!b.f)continue;if(!bCellW(p.c,true))continue;if(b.o==='a')a[b.k]=(a[b.k]||0)+b.v;else m[b.k]=(m[b.k]||1)*b.v}BLDFX={a,m}}
+const bOwn=id=>(S.bld.inv[id]||0)+S.bld.pl.filter(p=>p.id===id).length;
+const bNice=v=>{if(v<100)return Math.ceil(v);const e=10**(Math.floor(Math.log10(v))-1);return Math.ceil(v/e)*e};
+function bPrice(b){const m=b.f?2**bOwn(b.id):1,out=[];for(const k in b.c){if(k==='secs')out.push(['sap',bNice(b.c.secs*Math.max(1,sapRate())*m)]);else out.push([k,Math.ceil(b.c[k]*m)])}return out}
+const bCan=pr=>pr.every(([c,v])=>getRes(c)>=v);
+const bUnlocked=()=>S.tree.lv>=3;
+
+// 可以蓋的格子：主島外圈的空地＋每座浮島上沒被木屋、營火、橋擋住的地方
+let BCELLS=null;
+function spObstBase(){const o=[[0,0,2.1],[GSTK[0],GSTK[1],1.1],[GMIN[0],GMIN[1],1.5],[NEST[0],NEST[1],1.0],[GADV[0],GADV[1],1.4],...THOUSE.map(h=>[h.x,h.z,1.1])];
+  for(const d of DECO){if(d[0]==='bush')o.push([d[1],d[2],d[3]*.75]);else if(d[0]==='rock')o.push([d[1],d[2],d[3]*.6]);else if(d[0]==='lamp')o.push([d[1],d[2],.35])}return o}
+function bCells(){if(BCELLS)return BCELLS;const list=[],map={};
+  const add=(id,at,x,z)=>{const c={id,at,x,z};list.push(c);map[id]=c};
+  // 主島：半徑 8.6～12.2 之間、間距 1 的格子，避開樹叢、路燈、小屋、門口、池塘、吊橋
+  const ob=spObstBase();for(const h of THOUSE){const c=Math.cos(h.a),s2=Math.sin(h.a);ob.push([h.x-c*1.05-s2*.31,h.z-s2*1.05+c*.31,.8])}
+  for(let gx=-12;gx<=12;gx++)for(let gz=-12;gz<=12;gz++){const r=Math.hypot(gx,gz);if(r<8.6||r>12.2)continue;
+    if(ob.some(o=>Math.hypot(gx-o[0],gz-o[1])<o[2]+.45))continue;
+    if(((gx+6.6)/2.9)**2+((gz-6.2)/2.3)**2<1)continue;
+    if(ISLOT.some(a=>{const al=gx*Math.cos(a)+gz*Math.sin(a),lat=-gx*Math.sin(a)+gz*Math.cos(a);return al>10.2&&Math.abs(lat)<1.1}))continue;
+    add('m'+gx+','+gz,'m',gx,gz)}
+  // 浮島：間距 0.8，半徑 3 以內
+  for(let i=0;i<AZ.length;i++){const A=(rel,rad)=>isleAt(i,rel,rad),a=ISLOT[i%ISLOT.length];
+    const io=[[A(0,1.95),1.05],[A(.95,2.45),.55],[A(.55,2.9),.35],[A(-.95,2.3),.6],[A(-2.0,2.4),.7],[[0,0],.62],[A(2.6,2.9),.5],[A(-2.6,2.9),.5],[A(-1.45,3.1),.5],[A(2.0,3.2),.5]];
+    for(let gx=-4;gx<=4;gx++)for(let gz=-4;gz<=4;gz++){const x=gx*.8,z=gz*.8;if(Math.hypot(x,z)>3.05)continue;
+      if(io.some(([p,r])=>Math.hypot(x-p[0],z-p[1])<r+.38))continue;
+      const al=-(x*Math.cos(a)+z*Math.sin(a)),lat=-x*Math.sin(a)+z*Math.cos(a);if(al>.55&&Math.abs(lat)<.7)continue;
+      add('i'+i+':'+gx+','+gz,i,x,z)}}
+  return BCELLS={list,map}}
+function bldMainObst(){if(!S.bld||!BLD)return[];const C2=bCells().map,o=[];for(const p of S.bld.pl){const c=C2[p.c];if(c&&c.at==='m')o.push([c.x,c.z,.55])}return o}
+// 格子在世界裡的位置（浮島會上下晃，所以每一幀算）；島還沒飄來就回傳 null
+function bCellW(id,quiet){const c=bCells().map[id];if(!c)return null;if(c.at==='m')return[c.x,0,c.z];
+  const i=c.at;if(!S.adv||i>=Math.min(S.adv.cl||0,AZ.length))return null;if(S.adv.arr&&S.adv.arr.i===i)return null;if(quiet)return[0,0,0];const p=islePosNow(i);return[p[0]+c.x,p[1]+.01,p[2]+c.z]}
+
+// 每種東西的模型（在原點做好、依旋轉快取，畫的時候只做位移）
+const BMC={};
+function bMesh(id,rot){const key=id+rot;if(BMC[key])return BMC[key];const ro=rot*Math.PI/2,co=Math.cos(ro),si=Math.sin(ro),RT=(x,y,z)=>[x*co-z*si,y,x*si+z*co],o=[],F=(c,k=1)=>()=>[c,k];
+  const box=(x,y,z,w,h,d,c)=>{const p=RT(x,0,z);o.push(boxMesh(p[0],y,p[2],w,h,d,c,ro))},
+    pr=(a,b,ra,rb,n,c,k)=>o.push(prismMesh(RT(...a),RT(...b),ra,rb,n,F(c,k))),
+    cone=(x,y,z,r,h,n,c)=>{const p=RT(x,y,z);o.push(coneMesh(p[0],y,p[2],r,h,n,F(c)))},
+    ico=(x,y,z,r,sy,c,sd=1,k=1)=>{const p=RT(x,y,z);o.push(icoMesh(p[0],y,p[2],r,sy,sd,F(c,k),.15))},
+    roof=(w,d,y,h,c)=>o.push(mkMesh([RT(-w,y,-d),RT(w,y,-d),RT(w,y,d),RT(-w,y,d),RT(0,y+h,-d),RT(0,y+h,d)],[[0,1,2,3],[0,4,5,3],[2,5,4,1],[0,1,4],[3,2,5]],F(c)));
+  switch(id){
+  case'mill':pr([0,0,0],[0,1.15,0],.34,.2,6,'#efe6d6');cone(0,1.15,0,.27,.34,6,'#c0533f');box(0,0,.3,.16,.3,.06,'#6a4428');ico(0,.95,.25,.06,1,'#8a6440');break;
+  case'wtower':for(const[x,z]of[[-.22,-.22],[.22,-.22],[.22,.22],[-.22,.22]])pr([x,0,z],[x*.7,.82,z*.7],.035,.03,4,'#7a5a3a');pr([0,.4,0],[0,.42,0],.2,.2,6,'#7a5a3a');pr([0,.8,0],[0,1.2,0],.3,.3,8,'#5b8fc0');pr([0,.97,0],[0,1.02,0],.31,.31,8,'#3f6f9a');cone(0,1.2,0,.33,.22,8,'#3f6f9a');break;
+  case'mhut':box(0,0,-.05,.7,.48,.55,'#7a5233');roof(.42,.33,.48,.32,'#5a5f68');box(0,0,.235,.18,.32,.04,'#3a2a1e');box(.2,0,.42,.3,.16,.2,'#5a5f68');ico(.15,.18,.42,.06,1,'#b0b4bc',3);ico(.25,.19,.44,.05,1,'#e8c25a',4,1.2);ico(-.28,.5,.24,.05,1,'#ffe27a',5,1.4);break;
+  case'hive':box(0,0,0,.5,.12,.4,'#7a5233');box(0,.12,0,.42,.18,.34,'#f2c14e');box(0,.3,0,.42,.18,.34,'#e8b23a');box(0,.48,0,.46,.06,.38,'#a8794a');box(0,.18,.175,.1,.04,.02,'#3a2a1e');for(let k=0;k<4;k++){const t=k*1.7+.4;ico(Math.cos(t)*.36,.08,Math.sin(t)*.32,.06,1,['#ff8fb1','#ffd23f','#b38cff','#ffffff'][k],k,1.1)}break;
+  case'lhouse':ico(0,.05,0,.38,.4,'#8d8f96',7);for(let k=0;k<4;k++){const y0=.1+k*.36,r0=.3-k*.03;pr([0,y0,0],[0,y0+.36,0],r0,r0-.03,8,k%2?'#ffffff':'#d9483b')}pr([0,1.54,0],[0,1.56,0],.24,.24,8,'#3a3f48');pr([0,1.56,0],[0,1.78,0],.15,.15,8,'#ffe27a',1.35);cone(0,1.78,0,.2,.22,8,'#d9483b');break;
+  case'shrine':pr([0,0,0],[0,.12,0],.44,.44,8,'#9aa0a8');for(const[x,z]of[[-.28,-.28],[.28,-.28],[.28,.28],[-.28,.28]])pr([x,.12,z],[x,.62,z],.04,.04,5,'#8a5a32');box(0,.62,0,.78,.06,.78,'#6a4a2a');roof(.42,.42,.68,.18,'#4f7f5a');ico(0,.22,0,.13,1.7,'#59d98e',2,1.35);break;
+  case'pine':pr([0,0,0],[0,.25,0],.06,.05,5,'#6a4a2a');cone(0,.2,0,.36,.5,7,'#3e7a5a');cone(0,.5,0,.28,.45,7,'#4a8a62');cone(0,.8,0,.18,.35,7,'#5a9a6e');break;
+  case'flowers':ico(0,.05,0,.26,.45,'#4f9a4a',3);for(let k=0;k<6;k++){const t=k*1.05,r=.14+(k%2)*.08;ico(Math.cos(t)*r,.13+(k%3)*.03,Math.sin(t)*r,.055,1,['#ff8fb1','#ffd23f','#ffffff','#b38cff','#ff7a5a','#ffd23f'][k],k,1.1)}break;
+  case'fence':for(const x of[-.36,0,.36])pr([x,0,0],[x,.36,0],.03,.03,4,'#a8794a');box(0,.1,0,.8,.04,.04,'#b98b5a');box(0,.24,0,.8,.04,.04,'#b98b5a');break;
+  case'bench':box(0,.16,0,.62,.05,.22,'#b4864f');box(0,.24,-.1,.62,.18,.04,'#a47646');for(const x of[-.25,.25])box(x,0,0,.05,.16,.2,'#5a3a20');break;
+  case'flag':box(0,0,0,.2,.06,.2,'#9aa0a8');pr([0,0,0],[0,1.15,0],.022,.018,5,'#8a8a92');ico(0,1.16,0,.03,1,'#e8c25a');break;
+  case'lantern':box(0,0,0,.32,.08,.32,'#9aa0a8');pr([0,.08,0],[0,.36,0],.06,.06,6,'#9aa0a8');box(0,.36,0,.24,.17,.24,'#ffe9a8');cone(0,.53,0,.23,.16,4,'#8a8f98');ico(0,.7,0,.03,1,'#8a8f98');break;
+  case'scare':pr([0,0,0],[0,.75,0],.03,.03,4,'#7a5233');pr([-.3,.55,0],[.3,.55,0],.022,.022,4,'#7a5233');pr([0,.33,0],[0,.62,0],.12,.1,6,'#c0533f');ico(0,.71,0,.09,1,'#e8d9a8',2);pr([0,.77,0],[0,.79,0],.16,.16,8,'#a8794a');cone(0,.79,0,.09,.1,8,'#a8794a');break;
+  case'lamp':box(0,0,0,.18,.06,.18,'#3a3f48');pr([0,0,0],[0,.95,0],.035,.03,6,'#3a3f48');pr([0,.95,0],[0,1.1,0],.08,.06,4,'#ffe27a',1.35);cone(0,1.1,0,.11,.08,4,'#3a3f48');break;
+  case'tent':o.push(mkMesh([RT(-.38,0,-.4),RT(.38,0,-.4),RT(0,.6,-.4),RT(-.38,0,.4),RT(.38,0,.4),RT(0,.6,.4)],[[0,1,2],[3,5,4],[0,2,5,3],[1,4,5,2]],(n,fi)=>[fi===1?'#c9651e':'#f08a3c',1]));o.push(mkMesh([RT(-.12,.005,.41),RT(.12,.005,.41),RT(0,.34,.41)],[[0,1,2]],F('#5a3a20')));break;
+  case'swing':for(const sd of[-1,1]){pr([sd*.38,0,-.18],[sd*.34,.85,0],.025,.025,4,'#8a5a32');pr([sd*.38,0,.18],[sd*.34,.85,0],.025,.025,4,'#8a5a32')}pr([-.36,.85,0],[.36,.85,0],.03,.03,5,'#8a5a32');for(const sd of[-1,1])pr([sd*.12,.85,0],[sd*.12,.26,0],.008,.008,3,'#d9c49a');box(0,.22,0,.3,.04,.14,'#c0533f');break;
+  case'statue':box(0,0,0,.42,.12,.42,'#9aa0a8');pr([0,.12,0],[0,.48,0],.1,.1,4,'#b8bcc4');ico(0,.62,0,.17,1,'#d9dce2',5);cone(0,.76,0,.07,.18,4,'#c9a040');break;
+  case'fountain':pr([0,0,0],[0,.2,0],.42,.42,8,'#b8bcc4');pr([0,.2,0],[0,.205,0],.35,.35,8,'#7ec8f0',1.1);pr([0,.2,0],[0,.5,0],.06,.05,6,'#b8bcc4');pr([0,.5,0],[0,.56,0],.16,.16,8,'#b8bcc4');ico(0,.6,0,.08,1.4,'#a8dcf8',2,1.2);break;
+  }
+  return BMC[key]=o}
+// 會動的部分：風車葉片轉、旗子飄
+function bDyn(L,p,w){const ro=p.r*Math.PI/2,co=Math.cos(ro),si=Math.sin(ro),RT=(x,y,z)=>[w[0]+x*co-z*si,w[1]+y,w[2]+x*si+z*co];
+  if(p.id==='mill'){const t=hT*1.6+w[0];for(let k=0;k<4;k++){const a=t+k*Math.PI/2,ca=Math.cos(a),sa=Math.sin(a),pt=(r,d)=>RT(ca*r-sa*d,.95+sa*r+ca*d,.3);emitQuad(L,[pt(.06,-.05),pt(.6,-.07),pt(.6,.07),pt(.06,.05)],k%2?'#f5efe2':'#e8dcc6')}}
+  else if(p.id==='flag'){const q=[];for(let k=0;k<=3;k++){const x=.02+k*.13,z=Math.sin(hT*4-k*1.1+w[2])*.05*k;q.push([x,1.12,z],[x,.86,z])}for(let k=0;k<3;k++)emitQuad(L,[RT(...q[k*2]),RT(...q[k*2+2]),RT(...q[k*2+3]),RT(...q[k*2+1])],['#d9483b','#ffd23f','#3f8fd6','#2f9e5a'][(p.c.length+k)%4])}}
+function bldItems(L){if(!S.bld)return;const bm=BUILD.on;BSCR.length=0;const occ=new Set();
+  S.bld.pl.forEach((p,ix)=>{occ.add(p.c);const w=bCellW(p.c);if(!w)return;for(const m of bMesh(p.id,p.r))emitMesh(L,m,w[0],w[1],w[2]);bDyn(L,p,w);
+    if(bm){const q=P(w[0],w[1]+.35,w[2]);if(q[2]>NEAR)BSCR.push({t:'p',ix,x:q[0],y:q[1],s:q[3]});
+      if(ix===BUILD.pick){const h=.5,y=w[1]+.03;emitQuad(L,[[w[0]-h,y,w[2]-h],[w[0]+h,y,w[2]-h],[w[0]+h,y,w[2]+h],[w[0]-h,y,w[2]+h]],'#ffd23f')}}});
+  if(bm&&BUILD.sel){for(const c of bCells().list){if(occ.has(c.id))continue;const w=bCellW(c.id);if(!w)continue;const h=c.at==='m'?.38:.31,y=w[1]+.03;
+    emitQuad(L,[[w[0]-h,y,w[2]-h],[w[0]+h,y,w[2]-h],[w[0]+h,y,w[2]+h],[w[0]-h,y,w[2]+h]],'#9be37a');const q=P(w[0],y,w[2]);if(q[2]>NEAR)BSCR.push({t:'c',id:c.id,x:q[0],y:q[1],s:q[3]})}}}
+function bclick(x,y){let best=null,bd=1e9;for(const s of BSCR){if(BUILD.sel?s.t!=='c':s.t!=='p')continue;const d=Math.hypot(s.x-x,s.y-y),lim=Math.max(22,s.s*.55);if(d<lim&&d<bd){bd=d;best=s}}
+  if(!best){if(BUILD.pick>=0){BUILD.pick=-1;bdUI()}return}
+  if(best.t==='c'){const id=BUILD.sel;if(!(S.bld.inv[id]>0)){BUILD.sel=null;bdUI();return}S.bld.inv[id]--;if(!S.bld.inv[id])delete S.bld.inv[id];S.bld.pl.push({id,c:best.id,r:Math.floor(Math.random()*4)});BLDD=true;
+    if(!S.bld.inv[id])BUILD.sel=null;SFX.drop();save();bdUI();ui()}
+  else{BUILD.pick=best.ix;BUILD.sel=null;SFX.click();bdUI()}}
+function bRot(){const p=S.bld.pl[BUILD.pick];if(!p)return;p.r=(p.r+1)%4;SFX.click();save()}
+function bStore(move){const p=S.bld.pl[BUILD.pick];if(!p)return;S.bld.pl.splice(BUILD.pick,1);S.bld.inv[p.id]=(S.bld.inv[p.id]||0)+1;BLDD=true;BUILD.pick=-1;if(move){BUILD.sel=p.id;BUILD.tab='inv'}SFX.click();save();bdUI();ui()}
+function bBuy(id){const b=BLDM[id];if(b.f&&bOwn(id)>=BMAX){hbanner('「'+b.n+'」最多 '+BMAX+' 座');SFX.fail();return}const pr=bPrice(b);if(!bCan(pr)){hbanner('不夠：'+pr.filter(([c,v])=>getRes(c)<v).map(([c])=>CUR[c][0]).join('、'));SFX.fail();return}
+  for(const[c,v]of pr)addRes(c,-v);S.bld.inv[id]=(S.bld.inv[id]||0)+1;BUILD.sel=id;BUILD.pick=-1;SFX.coin();save();bdUI();ui()}
+// 卡片上的小圖示（扁平幾何）
+function bIcon(id){const W='<svg viewBox="0 0 40 40" aria-hidden="true">',E='</svg>',g='<rect x="2" y="33" width="36" height="5" rx="2" fill="#8fd16a"/>';const I={
+  mill:'<path d="M15 33l2-20h6l2 20z" fill="#efe6d6"/><path d="M14 13l6-6 6 6z" fill="#c0533f"/><path d="M20 15L9 6l2-2zM20 15l11-9 2 2zM20 15L9 24l-2-2zM20 15l11 9-2 2z" fill="#d9cdb6"/>',
+  wtower:'<path d="M12 33l3-14M28 33l-3-14" stroke="#7a5a3a" stroke-width="2.4"/><rect x="11" y="10" width="18" height="10" rx="2" fill="#5b8fc0"/><path d="M10 10l10-6 10 6z" fill="#3f6f9a"/>',
+  mhut:'<rect x="9" y="19" width="18" height="14" fill="#7a5233"/><path d="M7 19l11-8 11 8z" fill="#5a5f68"/><rect x="16" y="25" width="5" height="8" fill="#3a2a1e"/><rect x="26" y="27" width="9" height="6" rx="1" fill="#5a5f68"/><circle cx="30" cy="25" r="2.4" fill="#e8c25a"/>',
+  hive:'<rect x="11" y="27" width="18" height="6" fill="#7a5233"/><rect x="12" y="20" width="16" height="7" fill="#f2c14e"/><rect x="12" y="13" width="16" height="7" fill="#e8b23a"/><rect x="11" y="11" width="18" height="3" fill="#a8794a"/><circle cx="31" cy="12" r="2" fill="#3a2a1e"/>',
+  lhouse:'<path d="M15 33l2-22h6l2 22z" fill="#fff"/><path d="M15.6 27h8.8l.5 6h-9.8zM16.6 16h6.8l.4 5h-7.6z" fill="#d9483b"/><rect x="16" y="7" width="8" height="5" fill="#ffe27a"/><path d="M15 7l5-5 5 5z" fill="#d9483b"/>',
+  shrine:'<rect x="8" y="29" width="24" height="4" fill="#9aa0a8"/><path d="M11 13v16M29 13v16" stroke="#8a5a32" stroke-width="2.4"/><path d="M6 13l14-7 14 7z" fill="#4f7f5a"/><path d="M20 18l4 6-4 5-4-5z" fill="#59d98e"/>',
+  pine:'<rect x="18.5" y="27" width="3" height="6" fill="#6a4a2a"/><path d="M10 28l10-9 10 9zM12 21l8-8 8 8zM14 14l6-8 6 8z" fill="#4a8a62"/>',
+  flowers:'<ellipse cx="20" cy="30" rx="12" ry="4" fill="#4f9a4a"/><circle cx="13" cy="25" r="3" fill="#ff8fb1"/><circle cx="20" cy="22" r="3" fill="#ffd23f"/><circle cx="27" cy="25" r="3" fill="#b38cff"/><circle cx="17" cy="28" r="2.4" fill="#fff"/>',
+  fence:'<path d="M8 33V17M20 33V17M32 33V17" stroke="#a8794a" stroke-width="3"/><path d="M5 22h30M5 28h30" stroke="#b98b5a" stroke-width="2.4"/>',
+  bench:'<rect x="7" y="17" width="26" height="6" fill="#a47646"/><rect x="7" y="24" width="26" height="3" fill="#b4864f"/><path d="M10 27v6M30 27v6" stroke="#5a3a20" stroke-width="2.4"/>',
+  flag:'<path d="M12 33V5" stroke="#8a8a92" stroke-width="2.2"/><path d="M13 6h16l-4 5 4 5H13z" fill="#d9483b"/>',
+  lantern:'<rect x="12" y="30" width="16" height="3" fill="#9aa0a8"/><rect x="18" y="21" width="4" height="9" fill="#9aa0a8"/><rect x="14" y="14" width="12" height="7" fill="#ffe9a8"/><path d="M11 14l9-6 9 6z" fill="#8a8f98"/>',
+  scare:'<path d="M20 33V9M10 16h20" stroke="#7a5233" stroke-width="2.2"/><rect x="15" y="15" width="10" height="11" fill="#c0533f"/><circle cx="20" cy="11" r="4" fill="#e8d9a8"/><path d="M13 8h14l-4-4h-6z" fill="#a8794a"/>',
+  lamp:'<rect x="15" y="31" width="10" height="2" fill="#3a3f48"/><path d="M20 31V12" stroke="#3a3f48" stroke-width="2.4"/><rect x="16" y="6" width="8" height="7" fill="#ffe27a"/><path d="M15 6l5-3 5 3z" fill="#3a3f48"/>',
+  tent:'<path d="M5 33L20 8l15 25z" fill="#f08a3c"/><path d="M20 8l15 25h-6z" fill="#c9651e"/><path d="M16 33l4-9 4 9z" fill="#5a3a20"/>',
+  swing:'<path d="M8 33l4-25M32 33l-4-25M10 8h20" stroke="#8a5a32" stroke-width="2.4"/><path d="M16 8v18M24 8v18" stroke="#d9c49a" stroke-width="1.2"/><rect x="14" y="25" width="12" height="3" fill="#c0533f"/>',
+  statue:'<rect x="11" y="29" width="18" height="4" fill="#9aa0a8"/><rect x="17" y="20" width="6" height="9" fill="#b8bcc4"/><path d="M20 9l7 6-3 6h-8l-3-6z" fill="#d9dce2"/><path d="M20 3l2 6h-4z" fill="#c9a040"/>',
+  fountain:'<path d="M5 26h30l-3 7H8z" fill="#b8bcc4"/><rect x="7" y="25" width="26" height="2" fill="#7ec8f0"/><rect x="18.5" y="14" width="3" height="11" fill="#b8bcc4"/><path d="M13 14h14l-2 3H15z" fill="#b8bcc4"/><path d="M20 4c3 4 3 7 0 8-3-1-3-4 0-8z" fill="#a8dcf8"/>'};
+  return W+g+(I[id]||'')+E}
+function bdUI(){if(!BUILD.on)return;const tab=BUILD.tab;$('btabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  const invN=Object.values(S.bld.inv).reduce((a,b)=>a+b,0);$('binvn').textContent=invN||'';
+  $('bwal').textContent='樹液 '+fmt(S.sap)+'・寶石 '+fmt(S.gems);
+  const m=$('bmsg');
+  if(BUILD.pick>=0&&S.bld.pl[BUILD.pick]){const b=BLDM[S.bld.pl[BUILD.pick].id];m.innerHTML='<b>'+b.n+'</b>'+(b.f?'<span>'+b.l+'</span>':'')+'<button data-a="rot">旋轉</button><button data-a="move">移動</button><button data-a="store" class="warn">收起來</button>'}
+  else if(BUILD.sel){const b=BLDM[BUILD.sel];m.innerHTML='<span>點一塊<b style="color:#3f9a2c">綠色空地</b>放上「'+b.n+'」（還有 '+(S.bld.inv[BUILD.sel]||0)+' 個）</span><button data-a="cancel">取消</button>'}
+  else m.innerHTML='<span>'+(tab==='shop'?'買下來之後，點島上的綠色空地放上去。功能建築要放在島上才有加成。':'選一個東西，再點綠色空地放上去。點島上蓋好的東西可以旋轉、移動或收起來。')+'</span>';
+  let h='';
+  if(tab==='shop'){for(const b of BLD){const pr=bPrice(b),own=bOwn(b.id),full=b.f&&own>=BMAX;
+      h+='<button class="bcard'+(full||!bCan(pr)?' no':'')+'" data-id="'+b.id+'">'+bIcon(b.id)+'<b>'+b.n+'</b><small class="'+(b.f?'fx':'')+'">'+(b.f?b.l:'裝飾')+'</small><span class="pr">'+(full?'已達上限 '+own+'/'+BMAX:pr.map(([c,v])=>'<span class="'+(getRes(c)<v?'lack':'')+'">'+CUR[c][0]+' '+fmt(v)+'</span>').join('<br>'))+'</span>'+(b.f&&!full?'<small>擁有 '+own+'/'+BMAX+'</small>':'')+'</button>'}}
+  else{const ids=Object.keys(S.bld.inv).filter(k=>S.bld.inv[k]>0);if(!ids.length)h='<div class="bempty">背包是空的。到「商店」買東西，或點島上蓋好的東西把它收起來。</div>';
+    for(const id of ids){const b=BLDM[id];h+='<button class="bcard'+(BUILD.sel===id?' sel':'')+'" data-id="'+id+'">'+bIcon(id)+'<b>'+b.n+'</b><small class="'+(b.f?'fx':'')+'">'+(b.f?b.l:'裝飾')+'</small><span class="pr">x'+S.bld.inv[id]+'</span></button>'}}
+  const bl=$('blist'),sl=bl.scrollLeft;bl.innerHTML=h;bl.scrollLeft=sl}
+// 建造模式時，畫面中心往上移到面板上方那塊
+function bCYK(){const d=$('bdock').offsetHeight+20;return Math.max(.3,(HH-d)*.56/HH)}
+function bldHubUI(){const on=bUnlocked();$('bdbtn').hidden=!on;$('bdn').textContent=on&&!S.bld.seen?'!':'';
+  if(on&&!S.bld.ann){S.bld.ann=1;save();setTimeout(()=>hbanner('解鎖「建造」：在島上蓋自己的東西！'),600)}}
+function bOpen(){if(BUILD.on)return;if(VIEW)setView(false);BUILD.on=true;BUILD.sel=null;BUILD.pick=-1;S.bld.seen=1;save();$('v-hub').classList.add('bmode');document.body.classList.add('bmode');$('bdock').hidden=false;
+  cam3.auto=false;cam3.pitch=Math.max(cam3.pitch,.62);zSet(Math.max(cam3.zm,1.3));bdUI();bldHubUI();SFX.click()}
+function bClose(){if(!BUILD.on)return;BUILD.on=false;BUILD.sel=null;BUILD.pick=-1;$('v-hub').classList.remove('bmode');document.body.classList.remove('bmode');$('bdock').hidden=true;BSCR.length=0;SFX.click();ui()}
+function bInit(){BINI=true;BLDD=true;$('bdbtn').addEventListener('click',bOpen);$('bdone').addEventListener('click',bClose);
+  $('btabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;BUILD.tab=b.dataset.t;BUILD.pick=-1;SFX.click();bdUI()});
+  $('blist').addEventListener('click',e=>{const c=e.target.closest('.bcard');if(!c)return;const id=c.dataset.id;if(BUILD.tab==='shop')bBuy(id);else{BUILD.sel=BUILD.sel===id?null:id;BUILD.pick=-1;SFX.click();bdUI()}});
+  $('bmsg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='rot'){bRot();bdUI()}else if(a==='store')bStore(false);else if(a==='move')bStore(true);else if(a==='cancel'){BUILD.sel=null;SFX.click();bdUI()}});
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&BUILD.on)bClose()})}
+function gateItems(items){advGate(items);advIslands(items);townItems(items);bldItems(items);
   // 積木塔
   for(let i=0;i<6;i++){const ox=(hr(i+900)-.5)*.26,oz=(hr(i+910)-.5)*.26;emitMesh(items,boxMesh(GSTK[0]+ox,i*.32,GSTK[1]+oz,.95-i*.04,.32,.95-i*.04,GBC[i],(hr(i+920)-.5)*.5))}
   // 礦坑口的木框
@@ -2409,7 +2591,7 @@ hstage.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.se
 const pEnd=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size<2&&pin){pin=null;const r=[...ptr.entries()][0];if(r){dg={id:r[0],x:r[1][0],y:r[1][1],yaw:cam3.yaw,pitch:cam3.pitch,m:true};FLY.ty0=FLY.ty;FLY.tp0=FLY.tp}}if(!ptr.size)dg=null};hstage.addEventListener('pointercancel',pEnd);
 hstage.addEventListener('pointerup',e=>{if(!ptr.has(e.pointerId))return;const wasPin=!!pin||ptr.size>1,d0=dg;pEnd(e);if(wasPin)return;dg=null;if(d0&&!d0.m){const r=hstage.getBoundingClientRect();hclick(e.clientX-r.left,e.clientY-r.top)}dg=null});
 hstage.addEventListener('wheel',e=>{if(e.target.closest('.tk'))return;e.preventDefault();zSet(cam3.zm+e.deltaY*.001);cam3.idle=0},{passive:false});
-function hclick(x,y){const h=hits.filter(h=>x>=h.x0&&x<=h.x1&&y>=h.y0&&y<=h.y1).sort((a,b)=>a.z-b.z)[0];if(!h)return;
+function hclick(x,y){if(BUILD.on){bclick(x,y);return}const h=hits.filter(h=>x>=h.x0&&x<=h.x1&&y>=h.y0&&y<=h.y1).sort((a,b)=>a.z-b.z)[0];if(!h)return;
   if(h.k==='fruit')harvest(1);else if(h.k==='stack'||h.k==='mine')openGame(h.k);else if(h.k==='adv'){setView(false);advOpen()}else if(h.k==='sp')spInfo(h.id);else if(h.k==='nest')spOpen();else if(h.k==='isle'){const z=AZ[h.i];hbanner('「'+z.n+'」浮島：'+ISLEB[h.i].t+'・島民現在'+isleAct()[2]);SFX.click()}}
 function openGame(id){const g=GAMES.find(x=>x[0]===id);if(!g)return;if(id!=='mine'||tl('d3'))setView(false);if(id==='mine'){if(!tl('d3')){hbanner('在升級樹的樹根之枝買下「地心入口」就能開放');SFX.click();return}SFX.start();show('mine');return}SFX.start();show('stack')}
 function show(v){view=v;sheet(false);if(typeof mclose==='function')mclose();$('v-hub').hidden=v!=='hub';$('v-stack').hidden=v!=='stack';$('v-mine').hidden=v!=='mine';$('v-battle').hidden=v!=='battle';if(v==='mine'){msize();if(!mw)newTrip();mui();mhud()}window.scrollTo(0,0);if(v==='stack'){size();fitAll();if(state!=='play')resetTower()}else{hsize()}ui()}
@@ -2426,7 +2608,7 @@ function hubUI(){
   $('tinfo').innerHTML=t.lv>=TMAX?'<span class="tchip">大樹已經長到最大了！</span>':'<span class="tchip"><i class="tsap"></i>+'+(sapRate()<10?sapRate().toFixed(1):fmt(sapRate()))+'<small>/秒</small></span>'+(ns?'<span class="tchip nx">Lv '+ns[0]+' → '+ns[1]+'</span>':'');
   const su=wsun();$('wcost').textContent='滿級';$('wcost').hidden=t.lv<TMAX;$('wsun').textContent=t.lv>=TMAX?'':fmt(su);const wt=wwater();$('wwat').textContent=fmt(wt);$('wwatb').hidden=!wt||t.lv>=TMAX;const wn=wnutr();$('wnut').textContent=fmt(wn);$('wnutb').hidden=!wn||t.lv>=TMAX;$('hnut').textContent=fmt(S.nutr||0);$('hnp').hidden=!advOn()&&!S.nutr;$('water').classList.toggle('lack',t.lv<TMAX&&(S.sun<su||S.water<wt||(S.nutr||0)<wn));$('hwater').textContent=fmt(S.water);$('hwp').hidden=!wt&&!S.water&&!tl('d3');$('water').disabled=!!wa||t.lv>=TMAX;$('hsun').textContent=fmt(S.sun);const fc=3-TA('fert');$('fert').disabled=t.lv>=TMAX||S.gems<fc;$('fertc').textContent=fc+' 寶石';$('tkn').textContent=tkReady()||'';
   $('dqn').textContent=dqReady()||'';$('mnn').textContent=ACH.filter(a=>S.done[a[0]]&&!S.got[a[0]]).length||'';
-  $('spbtn').hidden=!spOn();$('spn').textContent=spOn()&&spReady()?spReady():'';SPD=true;
+  $('spbtn').hidden=!spOn();bldHubUI();$('spn').textContent=spOn()&&spReady()?spReady():'';SPD=true;
   const cap=fruitCap();$('harv').disabled=!S.fruit;$('hcount').textContent=cap?S.fruit+'/'+cap:'Lv 15';$('harv').title=cap?'採收果實':'大樹 Lv 15 開始結果實';
 }
 new ResizeObserver(()=>{hsize();htopH=htopMeasure()}).observe(hstage);
@@ -2932,7 +3114,7 @@ function spParts(id,t,moving){const step=moving?Math.abs(Math.sin(t*7))*.06:0,P=
 // ---- 樹靈自由走動：每隻自己挑目的地、繞開障礙物、走到了會停下來東張西望 ----
 const SPST={};let spT0=0;
 const SPSPD={moss:.55,ember:1.2,stag:.95,elder:.38,lumen:2.4,dew:.7,whale:1.6,bell:1.1};
-function spObst(walker){const o=[...THOUSE.map(h=>[h.x,h.z,1.1]),[0,0,S.tree.lv>=3?2.1:1.2],[GSTK[0],GSTK[1],1.1],[GMIN[0],GMIN[1],1.5],[NEST[0],NEST[1],1.0],[GADV[0],GADV[1],1.4]];
+function spObst(walker){const o=[...THOUSE.map(h=>[h.x,h.z,1.1]),...bldMainObst(),[0,0,S.tree.lv>=3?2.1:1.2],[GSTK[0],GSTK[1],1.1],[GMIN[0],GMIN[1],1.5],[NEST[0],NEST[1],1.0],[GADV[0],GADV[1],1.4]];
   if(walker)o.push([-6.6,6.2,2.5]);
   for(const d of DECO){if(d[0]==='bush')o.push([d[1],d[2],d[3]*.75]);else if(d[0]==='rock')o.push([d[1],d[2],d[3]*.6]);else if(d[0]==='lamp')o.push([d[1],d[2],.35])}return o}
 const spFree=(x,z,ob,m)=>Math.hypot(x,z)<12&&ob.every(q=>Math.hypot(x-q[0],z-q[1])>q[2]+m);
@@ -3755,7 +3937,7 @@ const ro=new ResizeObserver(()=>{size();fitAll();if(state!=='play')resetTower()}
 size();resetTower();ro.observe(stage);
 setInterval(()=>{gainSap(sapRate()*TS());if(view==='hub')hubUI()},1000);
 if(!S.sapInit){S.sapInit=1;const g=Math.ceil(sapRate()*900);gainSap(g);setTimeout(()=>hbanner('大樹有了自己的貨幣「樹液」！送你 '+fmt(g)+' 樹液，升級樹改用它來買'),1200)}
-spInit();btInit();dqInit();mnInit();tutInit();cloudInit();admUI();fruitTick();hsize();offline((Date.now()-S.last)/1000);daily();show('hub');requestAnimationFrame(frame);requestAnimationFrame(hframe);requestAnimationFrame(mframe);
+spInit();btInit();dqInit();bInit();mnInit();tutInit();cloudInit();admUI();fruitTick();hsize();offline((Date.now()-S.last)/1000);daily();show('hub');requestAnimationFrame(frame);requestAnimationFrame(hframe);requestAnimationFrame(mframe);
 }
 </script>
 </body>
