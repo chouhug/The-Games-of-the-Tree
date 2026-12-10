@@ -871,7 +871,7 @@ const UP=[
  ['base','預製地基','開局直接多 3 層',200,2.6,60],
  ['auto','小幫手','依你最高紀錄的場景每秒自動賺錢；10／25／40／60／80／100／125／150 級收益 x2，5／15／30／50 級學新技能',50,1.95,150]
 ];
-const MS=[25,50,100,150,200]; // 收益等級里程碑：每個 x2
+const MS=[25,50,100,150,200],MSX=3; // 收益等級里程碑：每個 x3（成本變緩之後，里程碑要明顯到有感）
 const AMS=[10,25,40,60,80,100,125,150];               // 小幫手里程碑
 // 小幫手技能：等級、名稱
 const HSK=[[5,'每局幫你接住 1 塊'],[15,'幫你瞄準：完美範圍變寬'],[30,'金色積木出現機率 x2'],[50,'每局開局先幫你疊 10 層']];
@@ -916,9 +916,9 @@ const ACH=[
  ['tree30','世界樹','大樹長成「世界樹」（Lv 30）',()=>S.tree.lv>=30,100000]
 ];
 const freshU=()=>Object.fromEntries(UP.map(u=>[u[0],0]));
-const fresh=()=>({sap:0,sapAll:0,sapInit:1,sp:{own:{},act:[],nest:[]},ore:{},fossil:0,aseed:0,mine:{drill:0,fuel:0,cargo:0,cool:0,armor:0,best:0,trips:0,maxL:0},tl:{},sun:0,sunAll:0,water:0,nutr:0,tk:{},tree:{lv:0,p:0},fruit:0,fruitT:Date.now(),gems:3,maxSc:0,coins:0,lv:0,best:0,sel:0,u:freshU(),stars:0,earned:0,life:0,reb:0,done:{},got:{},sound:true,music:true,vol:.6,tut:0,last:Date.now(),day:'',streak:0,bld:{inv:{},pl:[]}});
+const fresh=()=>({sap:0,sapAll:0,sapInit:1,sp:{own:{},act:[],nest:[]},ore:{},fossil:0,aseed:0,mine:{drill:0,fuel:0,cargo:0,cool:0,armor:0,best:0,trips:0,maxL:0},tl:{},sun:0,sunAll:0,water:0,nutr:0,tk:{},tree:{lv:0,p:0},fruit:0,fruitT:Date.now(),gems:3,maxSc:0,coins:0,lv:0,best:0,sel:0,u:freshU(),stars:0,earned:0,life:0,reb:0,done:{},got:{},sound:true,music:true,vol:.6,tut:0,last:Date.now(),day:'',streak:0,bld:{inv:{},pl:[]},vnote:1});
 let S=fresh();
-function load(o){S=Object.assign(fresh(),o||{});S.tree=Object.assign({lv:0,p:0},(o&&o.tree)||{});S.tk=Object.assign({},(o&&o.tk)||{});S.tl=Object.assign({},(o&&o.tl)||{});S.ore=Object.assign({},(o&&o.ore)||{});S.mine=Object.assign({drill:0,fuel:0,cargo:0,cool:0,armor:0,best:0,trips:0,maxL:0},(o&&o.mine)||{});if(S.mine.bestM==null)S.mine.bestM=(S.mine.best||0)*2;if(o&&o.sapInit==null)S.sapInit=0;S.sp=Object.assign({own:{},act:[],nest:[]},(o&&o.sp)||{});SPD=true;S._mig=!(o&&o.tl)&&Object.keys(S.tk).length>0;S.u=Object.assign(freshU(),(o&&o.u)||{});S.done=Object.assign({},S.done);S.got=Object.assign({},S.got);if(!S.life)S.life=S.coins;if(!S.earned)S.earned=S.coins;S.bld=Object.assign({inv:{},pl:[]},(o&&o.bld)||{});S.bld.inv=Object.assign({},S.bld.inv);S.bld.pl=(S.bld.pl||[]).slice();BLDD=true}
+function load(o){S=Object.assign(fresh(),o||{});S.tree=Object.assign({lv:0,p:0},(o&&o.tree)||{});S.tk=Object.assign({},(o&&o.tk)||{});S.tl=Object.assign({},(o&&o.tl)||{});S.ore=Object.assign({},(o&&o.ore)||{});S.mine=Object.assign({drill:0,fuel:0,cargo:0,cool:0,armor:0,best:0,trips:0,maxL:0},(o&&o.mine)||{});if(S.mine.bestM==null)S.mine.bestM=(S.mine.best||0)*2;if(o&&o.sapInit==null)S.sapInit=0;S.sp=Object.assign({own:{},act:[],nest:[]},(o&&o.sp)||{});SPD=true;S._mig=!(o&&o.tl)&&Object.keys(S.tk).length>0;S.u=Object.assign(freshU(),(o&&o.u)||{});S.done=Object.assign({},S.done);S.got=Object.assign({},S.got);if(!S.life)S.life=S.coins;if(!S.earned)S.earned=S.coins;S.bld=Object.assign({inv:{},pl:[]},(o&&o.bld)||{});S.bld.inv=Object.assign({},S.bld.inv);S.bld.pl=(S.bld.pl||[]).slice();BLDD=true;if(o&&o.vnote==null)S.vnote=0}
 try{const s=JSON.parse(localStorage.getItem('stackcash3')||'null');if(s)load(s);else{const o=JSON.parse(localStorage.getItem('stackcash2')||'null');if(o)load({best:o.best||0,done:o.done,got:o.got,sound:o.sound!==false,tut:o.tut||0,day:o.day||'',streak:o.streak||0})}}catch(e){}
 const save=()=>{S.last=Date.now();try{localStorage.setItem('stackcash3',JSON.stringify(S))}catch(e){}};
 
@@ -1056,8 +1056,11 @@ function migrateTL(old){const t={};for(const id in old){const m=TL_MIG[id];if(!m
 function runMig(){if(S._mig){S.tl=migrateTL(S.tk);S._mig=false}}
 runMig();
 const treeM=()=>1+(.1+TA('treeB'))*S.tree.lv;   // 大樹加成：每級 +10%（升級樹可變 +15%）
-const per=()=>Math.ceil((1+S.lv)*2**msCount(S.lv)*mult()*starM()*treeM()*talentM());
-const costAt=L=>Math.floor(10*1.48**L),cost=()=>costAt(S.lv);
+const per=()=>Math.ceil((1+S.lv)*MSX**msCount(S.lv)*mult()*starM()*treeM()*talentM());
+// 升級價格：Lv 15 以前和原本一樣（每級 x1.48），之後每級 x1.33。
+// 參考放置遊戲常見做法：原本 x1.48 比收益成長（約每級 x1.15）快太多，Lv 40 一次升級要 3,000 塊、Lv 60 要十幾萬塊，轉生幾十次也推不動；
+// 改成 x1.33 後中後期能一路推進，但仍比收益快，不會失控（模擬：第 1 次轉生約 Lv 60～70，之後慢慢收斂）。
+const costAt=L=>Math.floor(10*1.48**Math.min(L,15)*1.33**Math.max(0,L-15)),cost=()=>costAt(S.lv);
 // 一次升級幾級：x1 / x10 / 最大（買得起的全部）。疊疊樂和升級樹共用這個設定
 const BN=[1,10,0],bnN=()=>S.buyN===undefined?1:S.buyN,bnTxt=()=>bnN()?'x'+bnN():'最大';
 function bnCycle(){S.buyN=BN[(BN.indexOf(bnN())+1)%BN.length];save();for(const b of document.querySelectorAll('.bnt'))b.textContent=bnTxt();ui();if(typeof tkDraw==='function'&&!$('tk').hidden)tkDraw();SFX.click()}
@@ -1705,7 +1708,7 @@ function ui(){
   const st=stageOf(S.lv);
   if(st>=SK.length-1){$('next').textContent='已解鎖全部外觀！繼續升級可提高每塊收益';$('pb').style.width='100%'}
   else{const nl=skinLv(st+1),pl=skinLv(st),left=nl-S.lv;$('next').textContent='再升 '+left+' 級解鎖「'+SK[st+1].n+'」外觀，收益再 x2';$('pb').style.width=((S.lv-pl)/(nl-pl)*100)+'%'}
-  const nm=MS.find(m=>m>S.lv);$('ms').textContent=nm?'下一個里程碑：Lv '+nm+' 收益再 x2（已達成 '+msCount(S.lv)+' 個）':'所有里程碑都達成了！';
+  const nm=MS.find(m=>m>S.lv);$('ms').textContent=nm?'下一個里程碑：Lv '+nm+' 收益再 x'+MSX+'（已達成 '+msCount(S.lv)+' 個）':'所有里程碑都達成了！';
   $('ups').innerHTML=UP.map(u=>{const l=S.u[u[0]],mx=l>=u[5],c=ucost(u);const ex=u[0]==='auto'?(()=>{const nx=HSK.find(h=>h[0]>l),got=HSK.filter(h=>h[0]<=l).map(h=>h[1]);return (got.length?'<br>已會：'+got.join('、'):'')+(nx?'<br>Lv '+nx[0]+' 學會：'+nx[1]:'')})():'';return '<div class="ur"><b>'+u[1]+'<i>Lv '+l+'/'+u[5]+'</i></b><small>'+u[2]+ex+'</small><button data-k="'+u[0]+'"'+(mx||S.coins<c?' disabled':'')+'>'+(mx?'已滿級':(()=>{const p=uPlan(u);return '$'+fmt(p.sum)+(p.n>1?' +'+p.n:'')})())+'</button></div>'}).join('');
   $('skins').innerHTML=SK.map((s,i)=>'<button class="sk'+(i===S.sel?' sel':'')+'" data-i="'+i+'"'+(i>st?' disabled':'')+'><span class="sw" style="background:'+s.sw+'"></span><b>'+s.n+'</b><small>'+(i>st?'Lv '+skinLv(i):'x'+fmt(2**i))+'</small></button>').join('');
   $('achs').innerHTML=ACH.map((a,i)=>[a,i]).sort((x,y)=>achRank(x[0])-achRank(y[0])||x[1]-y[1]).map(([a])=>{const d=S.done[a[0]],g=S.got[a[0]];return '<div class="ach'+(d?' d':'')+'"><div><b>'+a[1]+'</b><small>'+a[2]+'</small></div><button data-a="'+a[0]+'"'+(!d||g?' disabled':'')+'>'+(g?'已領取':d?'領 樹液 '+fmt(achSap(a)):'未完成')+'</button></div>'}).join('');
@@ -1720,7 +1723,7 @@ for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('cli
 $('up').addEventListener('click',()=>{if(S.coins<cost())return;
   const before=stageOf(S.lv),m0=msCount(S.lv),N=bnN()||1e4;let k=0;while(k<N&&S.coins>=cost()){S.coins-=cost();S.lv++;k++}const after=stageOf(S.lv);if(k>1)floatsUp(k);
   if(after>before){S.sel=after;banner('解鎖新外觀「'+SK[after].n+'」！收益 x2');SFX.unlock()}
-  else if(msCount(S.lv)>m0){banner('里程碑 Lv '+S.lv+'！收益 x2');SFX.ms()}else SFX.coin();
+  else if(msCount(S.lv)>m0){banner('里程碑 Lv '+S.lv+'！收益 x'+MSX);SFX.ms()}else SFX.coin();
   checkAch();save();ui()});
 $('ups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const u=UP.find(x=>x[0]===b.dataset.k),c=ucost(u);
   if(S.coins<c||S.u[u[0]]>=u[5])return;{const N=bnN()||1e4;let k=0;while(k<N&&S.u[u[0]]<u[5]&&S.coins>=ucost(u)){S.coins-=ucost(u);S.u[u[0]]++;k++}}SFX.coin();
@@ -1763,6 +1766,8 @@ window.addEventListener('keydown',e=>{if(e.code!=='Space'||view!=='stack')return
 function offline(sec){sec=Math.min(sec,(12+TA('offh'))*3600);if(sec>=60){const sv=sapRate()*sec;gainSap(sv);offline.sap=sv}if(sec>=60)cartTick(sec);const sa=TA('sauto');let sg=0;if(sa&&sec>=60){sg=SUNB**sceneOf(S.best)*sa*sunMult()*sec;S.sun+=sg;S.sunAll+=sg}const r=autoRate();if(!r||sec<60)return;const v=Math.ceil(r*sec);earn(v);
   queue('歡迎回來！','你離開了 '+fmtT(sec)+'，小幫手幫你賺了<br><b>$'+fmt(v)+'</b>'+(sg?'<br>光合作用產生 <b>'+fmt(sg)+'</b> 陽光':'')+'<br><small>離線也全力工作，最多算 '+(12+TA('offh'))+' 小時</small>','收下');checkAch();save();ui()}
 function dkey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+// 改版公告：數值有變動時，舊玩家打開遊戲會看到一次說明（研究顯示改數值不說明最傷玩家信任）
+function vNote(){if(S.vnote>=1)return;S.vnote=1;save();if(S.lv>15)setTimeout(()=>hbanner('更新：疊疊樂 Lv 15 之後升級變便宜，里程碑改成收益 x3！'),1800)}
 function daily(){const d=new Date(),k=dkey(d);if(S.day===k)return;
   S.streak=S.day===dkey(new Date(d-864e5))?S.streak+1:1;S.day=k;const v=Math.ceil(per()*30*Math.min(S.streak,7)),gg=1+(S.streak>=7?2:S.streak>=3?1:0);earn(v);S.gems+=gg;save();
   queue('每日登入獎勵','連續登入第 '+S.streak+' 天<br><b>$'+fmt(v)+'</b><br>寶石 +'+gg+'<br><small>連續越多天獎勵越高，最多 7 倍</small>','領取');ui()}
@@ -3937,7 +3942,7 @@ const ro=new ResizeObserver(()=>{size();fitAll();if(state!=='play')resetTower()}
 size();resetTower();ro.observe(stage);
 setInterval(()=>{gainSap(sapRate()*TS());if(view==='hub')hubUI()},1000);
 if(!S.sapInit){S.sapInit=1;const g=Math.ceil(sapRate()*900);gainSap(g);setTimeout(()=>hbanner('大樹有了自己的貨幣「樹液」！送你 '+fmt(g)+' 樹液，升級樹改用它來買'),1200)}
-spInit();btInit();dqInit();bInit();mnInit();tutInit();cloudInit();admUI();fruitTick();hsize();offline((Date.now()-S.last)/1000);daily();show('hub');requestAnimationFrame(frame);requestAnimationFrame(hframe);requestAnimationFrame(mframe);
+spInit();btInit();dqInit();bInit();mnInit();tutInit();cloudInit();admUI();fruitTick();hsize();offline((Date.now()-S.last)/1000);daily();show('hub');vNote();requestAnimationFrame(frame);requestAnimationFrame(hframe);requestAnimationFrame(mframe);
 }
 </script>
 </body>
