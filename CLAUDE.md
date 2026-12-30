@@ -61,6 +61,7 @@
 - **雲端存檔**：Firebase Google 登入，Firestore `saves/{uid}`，只在 `chouhug.github.io` 上啟用（`CLOUD_OK`）。
 - **管理員工具**：🛠 側邊抽屜（`admUI`、`ADMF`），只給 `ADMIN_EMAILS` 裡的帳號（chouhug@gmail.com、yttanchen@gmail.com），本機打開檔案時也會出現。可以跳天色、開無敵、加速，測試很方便。
 
+- **小遊戲的 2D 畫法**：共用 `tri`、`facets`（三角形漸層）、`ball`（多面球）、`hill`、`cloudOn`，靜態的圖一律用 `layer(名稱, 畫法, 寬, 高)` 存起來再貼。挖礦的明暗由 `mLight()` 一張小光圖疊上去，會發光的東西加進 `LT`。
 - **介面配色**：全遊戲共用一套「深綠玻璃、奶油色字、金色重點」，寫在 `<style>` 最後面的「新介面」區塊，用 `--glass`、`--up`、`--gold` 這些變數。新面板請沿用變數，不要自己寫死顏色。標題用 Noto Serif TC，數字用 Barlow Semi Condensed。
 
 ## 測試
