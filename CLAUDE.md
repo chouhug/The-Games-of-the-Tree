@@ -48,8 +48,12 @@
 - **大樹**：`S.tree.lv`，`STAGES` 是各階段名稱（最高 Lv 80 宇宙之樹）。樹的外觀由 `leafCols`、`trunkCol`、`treeExtras`、`treeGlow` 負責。
 - **升級樹**：`TL` 天賦表，`TA(k)` 是加總加成、`TM(k)` 是乘算加成。
 - **3D 繪圖**：自製的投影 `P / C / PJ`。模型用 `mkMesh`、`boxMesh`、`prismMesh`、`coneMesh`、`icoMesh` 做，再用 `emitMesh(items, mesh, ox, oy, oz)` 帶位移畫出來；平面用 `emitQuad`，貼地面的東西用 `polyW`。
-  - **WebGL**（`GLON`）有分好幾個 pass，**Canvas 2D** 是備用方案（沒有顯示卡時自動切換），兩種都要能正常顯示。
-  - 2D 的 overlay 線條（`hx.stroke`）在 WebGL 模式會蓋在所有東西上面，所以貼地的東西要用 `polyW` 或 mesh，不要直接畫線。
+  - **WebGL2 模式**（`GLON`，`GLR`＋`glFlush()`）：模型只交「原色」，光影由顯示卡即時算。流程是太陽陰影 → 天空雲海 → 地面、模型、樹葉、草 → 水 → 縫隙陰影 → 泛光 → 調色。**Canvas 2D** 是備用方案（不支援 WebGL2 或顯示卡太慢時自動切換），兩種都要能正常顯示。
+  - 每幀重新填的清單：`A` 島的本體、`G` 貼地平面、`C` 其他模型、`B` 遠景（不投影子）、`W` 水。用 `glMesh(mesh,x,y,z,清單)`、`glPoly(清單,點,顏色,材質,發光)` 加東西；樹葉和草是大量重複的小片，只在大樹升級或畫質改變時由 `leavesGL()`、`grassGL()` 重建。
+  - 材質編號（`mesh.mat`）：1 兩面、2 草地、3 水、4 樹皮、5 雲、6 樹葉、7 草、8 岩壁。面的亮度倍率超過 1.22 會變成自己發光。
+  - 一天的顏色都在 `SKYK`（每個時間點一列，中間自動平滑）；夜裡的燈放進 `GLP`（`glowGL()`），小光點用 `glSpark()`。
+  - WebGL 模式下，2D overlay 只畫有 `keep:1` 的項目（入口標籤），其他東西一律要做成模型或平面。
+  - 畫質 `GQT` 分 0～3 級，`gqStep()` 會看順不順自動升降，玩家也能在設定裡指定。
   - 會重複用到的模型要快取（例如 `ISLEM`、`BRIM`、`TMESH`），不要每一幀重建大型模型。
 - **小遊戲**：挖礦的區域叫 `ZONES`，冒險的區域叫 `AZ`（兩個名字分開，不要再撞名）。冒險相關狀態在 `S.adv`。
 - **浮島與小鎮**：`islePos`、`isleMesh`、`isleLife`、`bridgeMesh` 負責浮島；`THOUSE`、`townItems`、`emitPerson` 負責主島小屋和島民。
@@ -57,13 +61,15 @@
 - **雲端存檔**：Firebase Google 登入，Firestore `saves/{uid}`，只在 `chouhug.github.io` 上啟用（`CLOUD_OK`）。
 - **管理員工具**：🛠 側邊抽屜（`admUI`、`ADMF`），只給 `ADMIN_EMAILS` 裡的帳號（chouhug@gmail.com、yttanchen@gmail.com），本機打開檔案時也會出現。可以跳天色、開無敵、加速，測試很方便。
 
+- **介面配色**：全遊戲共用一套「深綠玻璃、奶油色字、金色重點」，寫在 `<style>` 最後面的「新介面」區塊，用 `--glass`、`--up`、`--gold` 這些變數。新面板請沿用變數，不要自己寫死顏色。標題用 Noto Serif TC，數字用 Barlow Semi Condensed。
+
 ## 測試
 
 改完至少做到：
 
 1. 在瀏覽器直接打開 `index.html`，開 DevTools console 確認沒有錯誤。
 2. 手機尺寸（360×740、390×844）和桌機（1280×720 以上）都看一次：沒有捲動、文字沒有超出框、按鈕沒有擋住大樹。
-3. 動到 3D 的話，WebGL 和 Canvas 2D 兩種模式都要看。用 headless Chrome 測時，可以把偵測軟體 GL 的那行暫時拿掉來強制開 WebGL。
+3. 動到 3D 的話，WebGL 和 Canvas 2D 兩種模式都要看。用 headless Chrome 測時，可以把偵測軟體 GL 的那行和 `gqStep(raw)` 暫時拿掉，強制用最高畫質的 WebGL。
 4. 動到數值的話，跑一遍從新存檔玩到後期的模擬，確認沒有 NaN、沒有爆掉。
 5. 檢查語法：`npx eslint`（或至少用瀏覽器打開確認沒有 SyntaxError）。
 
